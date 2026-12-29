@@ -458,6 +458,9 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 	if ("sw".equals(Locale.getDefault().getLanguage())) {
 	    letters = "aiu";
 	}
+        if ("hi".equals(getLanguageDir())) {
+            letters = "\u0915\u0939\u0930"; // Hindi: क ह र
+        }
         letters = getFrequentLetters(letters);
         SharedPreferences settings = getSharedPreferences(VOLTAIR_PREFS, Context.MODE_PRIVATE);
         if (settings != null) {
@@ -485,6 +488,11 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             StringBuilder letters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
                 String letter = cursor.getString(cursor.getColumnIndexOrThrow("text"));
+                // The game shows one character at a time, and a diacritic cannot stand alone
+                if (cursor.getInt(cursor.getColumnIndexOrThrow("diacritic")) != 0
+                        || letter.length() != 1) {
+                    continue;
+                }
                 if (!hasLetterImage(letter)) {
                     Log.w(LOG_TAG, "No image for letter: " + letter);
                     return defaultLetters;
@@ -503,14 +511,23 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     }
 
     private boolean hasLetterImage(String letter) {
-        // Same language folders as in qml/actors/Orb.qml
-        String languageDir = "sw".equals(Locale.getDefault().getLanguage()) ? "sw" : "en";
+        String languageDir = getLanguageDir();
+        // Same file names as in qml/actors/Orb.qml
+        String fileName = "hi".equals(languageDir)
+                ? String.format(Locale.US, "u%04x", (int) letter.charAt(0))
+                : letter;
         try {
-            getAssets().open("assets/images/letters/" + languageDir + "/" + letter + ".png").close();
+            getAssets().open("assets/images/letters/" + languageDir + "/" + fileName + ".png").close();
             return true;
         } catch (IOException e) {
             return false;
         }
+    }
+
+    // Same language folders as in qml/actors/Orb.qml
+    private String getLanguageDir() {
+        String language = Locale.getDefault().getLanguage();
+        return "sw".equals(language) || "hi".equals(language) ? language : "en";
     }
 
     /**
