@@ -80,7 +80,7 @@ jobs:
           # cmdline-tools, so androiddeployqt aborts with:
           #   "Cannot find Android tool: .../sdk/tools/android" (exit 13).
           # Restore tools_r25.2.5 (last release with tools/android) plus
-          # the android-18 platform and ant-compatible build-tools.
+          # the android-29 platform and ant-compatible build-tools.
           SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           echo "SDK_ROOT=$SDK_ROOT"
           ls "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
