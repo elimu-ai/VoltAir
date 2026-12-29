@@ -151,6 +151,11 @@ SOURCES +=  \
     $$PWD/utils/Util.cpp \
 
 android {
+    QT += androidextras
+
+    ANDROID_MIN_SDK_VERSION = 27
+    ANDROID_TARGET_SDK_VERSION = 29
+
     HEADERS += \
         $$PWD/android/AndroidActivity.h \
         $$PWD/android/SelfDetachingJNIEnv.h \
