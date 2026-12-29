@@ -43,7 +43,17 @@ Actor {
         return chosenLetter;
     }
 
+    // Hindi files are named by Unicode code point, as aapt rejects non-ASCII asset names
+    function letterFileName(letter) {
+        if (langDir() === "hi")
+            return "u" + ("000" + letter.charCodeAt(0).toString(16)).slice(-4);
+        return letter;
+    }
+
     function langDir() {
+        // TR cannot be used for Hindi: it falls back to "English" as there are no Hindi UI texts
+        if (Qt.locale().name.indexOf("hi_") === 0)
+            return "hi";
         var language = TR.getCurrentLanguage();
         if (language === "Swahili")
             return "sw";
@@ -69,7 +79,7 @@ Actor {
         sizeScale: 1.0
         cacheRenderParams: true
         cullingControlsBodyActive: true
-        source: Util.getPathToImage("letters/" + langDir() + "/" + chooseLetter() + ".png")
+        source: Util.getPathToImage("letters/" + langDir() + "/" + letterFileName(chooseLetter()) + ".png")
     }
     // VoltAirText {
     //     id: letter
@@ -153,7 +163,7 @@ Actor {
     PickupLogic {
         id: pickupLogic
         pickupSound: Util.getPathToSound("pickup.wav")
-        echoSound: Util.getPathToSound(langDir() + "/letter_sound_" + chosenLetter + ".wav")
+        echoSound: Util.getPathToSound(langDir() + "/letter_sound_" + letterFileName(chosenLetter) + ".wav")
         active: false
 
         onCollected: {
