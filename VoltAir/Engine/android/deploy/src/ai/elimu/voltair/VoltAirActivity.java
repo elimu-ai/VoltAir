@@ -488,9 +488,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             StringBuilder letters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
                 String letter = cursor.getString(cursor.getColumnIndexOrThrow("text"));
-                // The game shows one character at a time, and a diacritic cannot stand alone
-                if (cursor.getInt(cursor.getColumnIndexOrThrow("diacritic")) != 0
-                        || letter.length() != 1) {
+                // The game shows one character at a time
+                if (letter.length() != 1) {
                     continue;
                 }
                 if (!hasLetterImage(letter)) {
