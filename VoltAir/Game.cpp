@@ -355,6 +355,14 @@ void Game::reportLiteracyLearningEvent(const QString& letter) {
 #endif
 }
 
+void Game::playLetterSound(const QString& letter) {
+#ifdef Q_OS_ANDROID
+    AndroidActivity::playLetterSound(letter);
+#else
+    qDebug() << "playLetterSound (not on Android):" << letter;
+#endif
+}
+
 void Game::onUiActiveChanged(bool isActive) {
     mIsUiActive = isActive;
 }

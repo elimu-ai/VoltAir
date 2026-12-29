@@ -166,6 +166,9 @@ Actor {
         active: false
 
         onCollected: {
+            // There are no Hindi recordings (see echoSound), so use text-to-speech
+            if (langDir() === "hi")
+                Game.playLetterSound(chosenLetter)
             Game.reportLiteracyLearningEvent(chosenLetter)
 
             graphic.cacheRenderParams = false
