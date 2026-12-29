@@ -51,7 +51,6 @@ Actor {
     }
 
     function langDir() {
-        // TR cannot be used for Hindi: it falls back to "English" as there are no Hindi UI texts
         if (Qt.locale().name.indexOf("hi_") === 0)
             return "hi";
         var language = TR.getCurrentLanguage();
