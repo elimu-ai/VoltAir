@@ -151,11 +151,6 @@ SOURCES +=  \
     $$PWD/utils/Util.cpp \
 
 android {
-    QT += androidextras
-
-    ANDROID_MIN_SDK_VERSION = 27
-    ANDROID_TARGET_SDK_VERSION = 29
-
     HEADERS += \
         $$PWD/android/AndroidActivity.h \
         $$PWD/android/SelfDetachingJNIEnv.h \
@@ -177,11 +172,8 @@ android {
         $$PWD/android/deploy/src/org/literacyapp/utils/SoundManager.java \
         $$PWD/android/deploy/src/ai/elimu/voltair/StudentUpdateReceiver.java \
 
-    # Compile liquidfun from source, with the NEON optimizations of its particle solver.
-    DEFINES += LIQUIDFUN_SIMD_NEON
-    SOURCES += \
-        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true) \
-        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.s, true) \
+    LIBS += \
+        $$LIQUIDFUN_DIR/Box2D/obj/local/armeabi-v7a/libliquidfun_static.a \
 
     QMAKE_CXXFLAGS_WARN_ON += -Wno-pragmas
 }

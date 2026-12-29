@@ -17,7 +17,13 @@
 # Deployment commands. This file provides the code for amending two variables,
 # INSTALLS and QMAKE_EXTRA_TARGETS.
 android {
-    target.path = /libs/$${ANDROID_TARGET_ARCH}
+    x86 {
+        target.path = /libs/x86
+    } else: armeabi-v7a {
+        target.path = /libs/armeabi-v7a
+    } else {
+        target.path = /libs/armeabi
+    }
     installPrefix = /assets
 
     export(target.path)
