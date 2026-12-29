@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android only uses a Hindi locale for this app if the APK has Hindi resources -->
+<resources>
+    <string name="achievement_revealed">उपलब्धि दिखाई गई</string>
+    <string name="achievement_unlocked">उपलब्धि अनलॉक हुई</string>
+</resources>
