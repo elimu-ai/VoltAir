@@ -24,6 +24,8 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.hardware.input.InputManager;
 import android.media.AudioManager;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.util.Log;
@@ -37,6 +39,7 @@ import android.widget.Toast;
 import ai.elimu.voltair.R;
 import org.literacyapp.utils.SoundManager;
 
+import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.HashSet;
 import java.util.Set;
@@ -69,6 +72,10 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     // Request code when invoking Activities whose result we don't care about.
     private static final int RC_UNUSED = 5001;
     private static final Charset UTF_8 = Charset.forName("UTF-8");
+
+    // elimu.ai Content Provider (https://github.com/elimu-ai/content-provider)
+    private static final String CONTENT_PROVIDER_APPLICATION_ID = "ai.elimu.content_provider";
+    private static final int NUMBER_OF_LETTERS = 3;
 
     // elimu.ai Analytics (https://github.com/elimu-ai/analytics)
     private static final String ANALYTICS_APPLICATION_ID = "ai.elimu.analytics";
@@ -451,11 +458,59 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 	if ("sw".equals(Locale.getDefault().getLanguage())) {
 	    letters = "aiu";
 	}
+        letters = getFrequentLetters(letters);
         SharedPreferences settings = getSharedPreferences(VOLTAIR_PREFS, Context.MODE_PRIVATE);
         if (settings != null) {
             letters = settings.getString(PREF_STUDENT_LETTERS, letters);
         }
         return letters;
+    }
+
+    /**
+     * @brief Loads the most frequent letters from the elimu.ai Content Provider app.
+     * @param defaultLetters Returned if the letters cannot be loaded, or if the game has no image
+     * for one of them
+     */
+    private String getFrequentLetters(String defaultLetters) {
+        // The Content Provider returns the letters ordered by usage count, most frequent first
+        Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
+                + ".provider.letter_provider/letters");
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, null, null, null, null);
+            if (cursor == null) {
+                Log.w(LOG_TAG, "Content Provider not available");
+                return defaultLetters;
+            }
+            StringBuilder letters = new StringBuilder();
+            while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
+                String letter = cursor.getString(cursor.getColumnIndexOrThrow("text"));
+                if (!hasLetterImage(letter)) {
+                    Log.w(LOG_TAG, "No image for letter: " + letter);
+                    return defaultLetters;
+                }
+                letters.append(letter);
+            }
+            return letters.length() == NUMBER_OF_LETTERS ? letters.toString() : defaultLetters;
+        } catch (Exception e) {
+            Log.e(LOG_TAG, "Error loading letters from the Content Provider", e);
+            return defaultLetters;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+    }
+
+    private boolean hasLetterImage(String letter) {
+        // Same language folders as in qml/actors/Orb.qml
+        String languageDir = "sw".equals(Locale.getDefault().getLanguage()) ? "sw" : "en";
+        try {
+            getAssets().open("assets/images/letters/" + languageDir + "/" + letter + ".png").close();
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     /**
