@@ -242,11 +242,11 @@ public:
     static QString validLetters();
 
     /**
-     * @brief Reports a letter-sound learning event to the elimu.ai Analytics app, by invoking the
-     * Android activity's @c reportLetterSoundLearningEvent method.
+     * @brief Reports a literacy learning event to the elimu.ai Analytics app, by invoking the
+     * Android activity's @c reportLiteracyLearningEvent method.
      * @param letter The letter that the student collected, e.g. "e"
      */
-    static void reportLetterSoundLearningEvent(const QString& letter);
+    static void reportLiteracyLearningEvent(const QString& letter);
 
 private:
     static bool onKeyEvent(JNIEnv* jni, jobject keyEvent, ControllerEvent* controllerEvent);

@@ -43,10 +43,10 @@ import java.util.Set;
 
 import org.qtproject.qt5.android.bindings.QtActivity;
 
-import java.util.ArrayList;
 import android.preference.PreferenceManager;
 import android.content.SharedPreferences;
 import java.util.Locale;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 
@@ -72,13 +72,16 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     // elimu.ai Analytics (https://github.com/elimu-ai/analytics)
     private static final String ANALYTICS_APPLICATION_ID = "ai.elimu.analytics";
-    private static final String ACTION_LETTER_SOUND_LEARNING_EVENT =
-            "ai.elimu.intent.action.LETTER_SOUND_LEARNING_EVENT";
+    private static final String ACTION_LITERACY_LEARNING_EVENT =
+            "ai.elimu.intent.action.LITERACY_LEARNING_EVENT";
     // Keys from ai.elimu.analytics.utils.BundleKeys. Do not change these values.
     private static final String KEY_PACKAGE_NAME = "package_name";
     private static final String KEY_ADDITIONAL_DATA = "additional_data";
+    private static final String KEY_LITERACY_SKILL = "literacy_skill";
     private static final String KEY_LETTER_SOUND_LETTERS = "letter_sound_letters";
     private static final String KEY_LETTER_SOUND_SOUNDS = "letter_sound_sounds";
+    // Value from ai.elimu.model.v2.enums.content.LiteracySkill.
+    private static final String LITERACY_SKILL_LETTER_IDENTIFICATION = "LETTER_IDENTIFICATION";
 
     private AudioManager mAudioManager = null;
     private InputManager mInputManager = null;
@@ -456,7 +459,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     }
 
     /**
-     * @brief Reports a letter-sound learning event to the elimu.ai Analytics app, by sending a
+     * @brief Reports a literacy learning event to the elimu.ai Analytics app, by sending a
      * broadcast Intent.
      *
      * The action and extra keys must match the ones used by the elimu.ai Analytics app (see
@@ -464,8 +467,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
      * https://github.com/elimu-ai/analytics).
      * @param letter The letter that the student collected, e.g. "e"
      */
-    public void reportLetterSoundLearningEvent(String letter) {
-        Log.i(LOG_TAG, "reportLetterSoundLearningEvent: " + letter);
+    public void reportLiteracyLearningEvent(String letter) {
+        Log.i(LOG_TAG, "reportLiteracyLearningEvent: " + letter);
         try {
             // TODO: Replace hardcoded sounds with data from the elimu.ai Content Provider.
             String soundIpa = null;
@@ -479,22 +482,20 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
             Intent intent = new Intent();
             intent.setPackage(ANALYTICS_APPLICATION_ID);
-            intent.setAction(ACTION_LETTER_SOUND_LEARNING_EVENT);
+            intent.setAction(ACTION_LITERACY_LEARNING_EVENT);
             intent.putExtra(KEY_PACKAGE_NAME, getPackageName());
+            intent.putExtra(KEY_LITERACY_SKILL, LITERACY_SKILL_LETTER_IDENTIFICATION);
 
             JSONObject additionalData = new JSONObject();
             additionalData.put("is_letter_collected", true);
-            intent.putExtra(KEY_ADDITIONAL_DATA, additionalData.toString());
+            additionalData.put(KEY_LETTER_SOUND_LETTERS, new JSONArray().put(letter));
 
-            ArrayList<String> letters = new ArrayList<String>();
-            letters.add(letter);
-            intent.putStringArrayListExtra(KEY_LETTER_SOUND_LETTERS, letters);
-
-            ArrayList<String> sounds = new ArrayList<String>();
+            JSONArray sounds = new JSONArray();
             if (soundIpa != null) {
-                sounds.add(soundIpa);
+                sounds.put(soundIpa);
             }
-            intent.putStringArrayListExtra(KEY_LETTER_SOUND_SOUNDS, sounds);
+            additionalData.put(KEY_LETTER_SOUND_SOUNDS, sounds);
+            intent.putExtra(KEY_ADDITIONAL_DATA, additionalData.toString());
 
             sendBroadcast(intent);
         } catch (Exception e) {

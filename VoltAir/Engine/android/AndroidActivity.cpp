@@ -631,16 +631,16 @@ QString AndroidActivity::validLetters()
     return letters;
 }
 
-void AndroidActivity::reportLetterSoundLearningEvent(const QString& letter) {
+void AndroidActivity::reportLiteracyLearningEvent(const QString& letter) {
     auto jni = getEnv();
     if (!jni || !getActivity()) {
         return;
     }
     jclass activityClass = getActivityClass(jni.getJNIEnv());
-    jmethodID reportMethod = jni->GetMethodID(activityClass, "reportLetterSoundLearningEvent",
+    jmethodID reportMethod = jni->GetMethodID(activityClass, "reportLiteracyLearningEvent",
             "(Ljava/lang/String;)V");
     if (!reportMethod) {
-        qDebug() << "reportLetterSoundLearningEvent: Java method not found";
+        qDebug() << "reportLiteracyLearningEvent: Java method not found";
         jni->ExceptionClear();
         return;
     }
