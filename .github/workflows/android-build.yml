@@ -41,6 +41,8 @@ jobs:
         run: |
           SDK_ROOT="$ANDROID_HOME"
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          # sdkmanager needs a newer JDK than the one used for the build.
+          export JAVA_HOME="$JAVA_HOME_17_X64"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platforms;android-29" "build-tools;28.0.3" "ndk;21.4.7075529"
           echo "ANDROID_NDK_ROOT=$SDK_ROOT/ndk/21.4.7075529" >> "$GITHUB_ENV"
