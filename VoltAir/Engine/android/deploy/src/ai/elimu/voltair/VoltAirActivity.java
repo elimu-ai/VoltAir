@@ -28,6 +28,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.InputDevice;
@@ -98,6 +99,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private String mBufferedCloudData = null;
     private SoundManager mSoundManager = null;
     private StudentUpdateReceiver mStudentUpdateReceiver = null;
+    private TextToSpeech mTextToSpeech = null;
+    private volatile boolean mTextToSpeechReady = false;
 
     /**
      * @brief Called when the activity is starting.
@@ -114,6 +117,22 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
         mInputManager = (InputManager) getSystemService(INPUT_SERVICE);
 
         mSoundManager = new SoundManager();
+
+        mTextToSpeech = new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() {
+            @Override
+            public void onInit(int status) {
+                if (status != TextToSpeech.SUCCESS || mTextToSpeech == null) {
+                    Log.w(LOG_TAG, "TextToSpeech not available");
+                    return;
+                }
+                // Same language as the letter images
+                int result = mTextToSpeech.setLanguage(new Locale(getLanguageDir()));
+                mTextToSpeechReady = result >= TextToSpeech.LANG_AVAILABLE;
+                if (!mTextToSpeechReady) {
+                    Log.w(LOG_TAG, "TextToSpeech language not available: " + getLanguageDir());
+                }
+            }
+        });
 
         mStudentUpdateReceiver = new StudentUpdateReceiver();
         mStudentUpdateReceiver.setActivity(this);
@@ -187,6 +206,11 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
         if (mStudentUpdateReceiver != null) {
             unregisterReceiver(mStudentUpdateReceiver);
             mStudentUpdateReceiver = null;
+        }
+        if (mTextToSpeech != null) {
+            mTextToSpeech.shutdown();
+            mTextToSpeech = null;
+            mTextToSpeechReady = false;
         }
         super.onDestroy();
         onApplicationDestroy();
@@ -488,9 +512,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             StringBuilder letters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
                 String letter = cursor.getString(cursor.getColumnIndexOrThrow("text"));
-                // The game shows one character at a time, and a diacritic cannot stand alone
-                if (cursor.getInt(cursor.getColumnIndexOrThrow("diacritic")) != 0
-                        || letter.length() != 1) {
+                // The game shows one character at a time
+                if (letter.length() != 1) {
                     continue;
                 }
                 if (!hasLetterImage(letter)) {
@@ -528,6 +551,16 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private String getLanguageDir() {
         String language = Locale.getDefault().getLanguage();
         return "sw".equals(language) || "hi".equals(language) ? language : "en";
+    }
+
+    /**
+     * @brief Speaks a letter using Android's text-to-speech engine.
+     * @param letter The letter that the student collected, e.g. "\u0915"
+     */
+    public void playLetterSound(String letter) {
+        if (mTextToSpeechReady) {
+            mTextToSpeech.speak(letter, TextToSpeech.QUEUE_FLUSH, null, "letter");
+        }
     }
 
     /**
