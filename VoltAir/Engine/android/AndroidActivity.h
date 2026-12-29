@@ -248,6 +248,12 @@ public:
      */
     static void reportLiteracyLearningEvent(const QString& letter);
 
+    /**
+     * @brief Speaks a letter, by invoking the Android activity's @c playLetterSound method.
+     * @param letter The letter that the student collected, e.g. "e"
+     */
+    static void playLetterSound(const QString& letter);
+
 private:
     static bool onKeyEvent(JNIEnv* jni, jobject keyEvent, ControllerEvent* controllerEvent);
     static jclass getSoundManagerClass(JNIEnv* jni, jobject soundManager = nullptr);

@@ -174,6 +174,13 @@ public:
     Q_INVOKABLE void reportLiteracyLearningEvent(const QString& letter);
 
     /**
+     * @brief Speaks a letter using text-to-speech.
+     * @note This function only has an effect on an Android device.
+     * @param letter The letter that the student collected, e.g. "e"
+     */
+    Q_INVOKABLE void playLetterSound(const QString& letter);
+
+    /**
      * @brief Gets the singleton Game.
      */
     static Game* getInstance();
