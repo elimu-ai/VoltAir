@@ -347,11 +347,11 @@ QString Game::getValidLetter(const double randomNumber)
     return validLetters.at(letterIndex);
 }
 
-void Game::reportLetterSoundLearningEvent(const QString& letter) {
+void Game::reportLiteracyLearningEvent(const QString& letter) {
 #ifdef Q_OS_ANDROID
-    AndroidActivity::reportLetterSoundLearningEvent(letter);
+    AndroidActivity::reportLiteracyLearningEvent(letter);
 #else
-    qDebug() << "reportLetterSoundLearningEvent (not on Android):" << letter;
+    qDebug() << "reportLiteracyLearningEvent (not on Android):" << letter;
 #endif
 }
 

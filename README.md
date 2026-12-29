@@ -19,7 +19,7 @@ This app can be downloaded and installed via the [elimu.ai Appstore](https://git
 > [!NOTE]
 > This app depends on two infrastructural elimu.ai apps to be installed on your device:
 > * [Content Provider](https://github.com/elimu-ai/content-provider) - For loading letters and corresponding letter-sounds
-> * [Analytics](https://github.com/elimu-ai/content-provider) - For reporting letter-sound learning events
+> * [Analytics](https://github.com/elimu-ai/content-provider) - For reporting literacy learning events
 
 ## Development
 

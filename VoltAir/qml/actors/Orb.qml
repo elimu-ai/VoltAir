@@ -157,7 +157,7 @@ Actor {
         active: false
 
         onCollected: {
-            Game.reportLetterSoundLearningEvent(chosenLetter)
+            Game.reportLiteracyLearningEvent(chosenLetter)
 
             graphic.cacheRenderParams = false
             letter.cacheRenderParams = false
