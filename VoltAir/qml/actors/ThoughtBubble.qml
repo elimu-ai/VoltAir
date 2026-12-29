@@ -76,7 +76,17 @@ Actor {
         State { name: "MAGNETISM" }
     ]
 
+    // Hindi files are named by Unicode code point, as aapt rejects non-ASCII asset names
+    function letterFileName(letter) {
+        if (langDir() === "hi")
+            return "u" + ("000" + letter.charCodeAt(0).toString(16)).slice(-4);
+        return letter;
+    }
+
     function langDir() {
+        // TR cannot be used for Hindi: it falls back to "English" as there are no Hindi UI texts
+        if (Qt.locale().name.indexOf("hi_") === 0)
+            return "hi";
         var language = TR.getCurrentLanguage();
         if (language === "Swahili")
             return "sw";
@@ -93,7 +103,7 @@ Actor {
         Transition {
             to: "PORTAL"
             PropertyAction { target: thoughtBubble; property: "source";
-                    value: Util.getPathToImage("letters/" + langDir() + "/" + Game.getValidLetter(0) + ".png") }
+                    value: Util.getPathToImage("letters/" + langDir() + "/" + letterFileName(Game.getValidLetter(0)) + ".png") }
         }
     ]
 
@@ -116,7 +126,7 @@ Actor {
 
     ImageRenderer {
         id: thoughtBubble
-        source: Util.getPathToImage("letters/" + langDir() + "/" + Game.getValidLetter(0) + ".png")
+        source: Util.getPathToImage("letters/" + langDir() + "/" + letterFileName(Game.getValidLetter(0)) + ".png")
         sizeScale: 1.5
         x: 0.5
         y: -1.85
