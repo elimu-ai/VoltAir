@@ -177,8 +177,11 @@ android {
         $$PWD/android/deploy/src/org/literacyapp/utils/SoundManager.java \
         $$PWD/android/deploy/src/ai/elimu/voltair/StudentUpdateReceiver.java \
 
-    LIBS += \
-        $$LIQUIDFUN_DIR/Box2D/obj/local/armeabi-v7a/libliquidfun_static.a \
+    # Compile liquidfun from source, with the NEON optimizations of its particle solver.
+    DEFINES += LIQUIDFUN_SIMD_NEON
+    SOURCES += \
+        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true) \
+        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.s, true) \
 
     QMAKE_CXXFLAGS_WARN_ON += -Wno-pragmas
 }

@@ -102,30 +102,6 @@ def Popd():
   os.chdir(_dirstack.pop())
 
 
-def RunLiquidFunNdkBuild(cwd, ndk_root):
-  """Builds the liquidfun module.
-
-  The settings passed to ndk-build override those in liquidfun's
-  Application.mk, which target an NDK with GCC and gnustl.
-
-  Args:
-    cwd: working directory in which to run build.
-    ndk_root: Android NDK location
-  """
-
-  if not os.path.isdir(cwd):
-    print("ERROR: liquidfun Box2D directory not found at '%s'. Did the "
-          "liquidfun submodule get checked out (actions/checkout with "
-          "submodules: recursive)?" % cwd, file=sys.stderr)
-    sys.exit(2)
-  RunSubprocess([ndk_root + "/ndk-build",
-                 "V=1",
-                 "APP_PLATFORM=android-21",
-                 "APP_STL=c++_shared",
-                 "APP_MODULES=libliquidfun_static",
-                 "APP_CFLAGS=-Wno-long-long -Wno-variadic-macros"], cwd)
-
-
 def RunQmake(qt_root, voltair_root):
   """Run the 'qmake' command.
 
@@ -222,8 +198,6 @@ def main():
                       help="directory in which to build")
   parser.add_argument("--voltair-root", default=".",
                       help="Location of VoltAir source code")
-  parser.add_argument("--liquidfun-root", required=True,
-                      help="directory in which liquidfun is located")
   parser.add_argument("--qt-root", required=True, help="Dir for Qt (>= Qt 5.15)")
   parser.add_argument("--jdk", required=True,
                       help="Java Development Kit location")
@@ -248,7 +222,6 @@ def main():
   # Make sure the root paths are absolute.
   orig_cwd = os.getcwd()
   voltair_root = os.path.join(orig_cwd, parsed_args.voltair_root)
-  liquidfun_root = os.path.join(orig_cwd, parsed_args.liquidfun_root)
   qt_root = os.path.join(orig_cwd, parsed_args.qt_root)
 
   # Qt's deployment script requires you build into subdir of voltair_root.
@@ -260,10 +233,6 @@ def main():
   #  return -1
 
   try:
-
-    # Move to liquidfun directory and build it.
-    print("liquidfun_root " + liquidfun_root)
-    RunLiquidFunNdkBuild(liquidfun_root + "/Box2D", parsed_args.ndk_root)
 
     # Create and move to voltair build target dir and start building.
     if not os.path.exists(build_dir):

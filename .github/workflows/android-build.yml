@@ -56,7 +56,6 @@ jobs:
             --jdk="$JAVA_HOME" \
             --sdk-root="$ANDROID_HOME" \
             --ndk-root="$ANDROID_NDK_ROOT" \
-            --liquidfun-root=./third_party/liquidfun/liquidfun \
             --output-apk=VoltAir.apk \
             --num-processes=2
 
