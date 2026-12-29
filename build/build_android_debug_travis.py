@@ -63,23 +63,7 @@ def RunSubprocess(argv, rundir=None):
     joined_argv = " ".join(argv)
     print("Running subprocess: %s" % joined_argv, file=sys.stderr)
 
-    try:
-      process = subprocess.Popen(argv)
-    except OSError as exc:
-      # Provide an actionable message instead of a bare traceback.
-      # This is the failure seen in issue #76 ("[Errno 2] No such file or
-      # directory" for "/ndk-build"): it means the NDK path argument was
-      # empty or the NDK was never extracted.
-      print("ERROR: failed to execute '%s': %s" % (argv[0], exc),
-            file=sys.stderr)
-      print("HINT: if this is '<empty>/ndk-build' or "
-            "'.../android-ndk-r9/ndk-build', the NDK R9 setup likely failed. "
-            "Check that travisScripts/qt-5.8-android extracted "
-            "android-ndk-r9 (it extracts to 'android-ndk-r9', not "
-            "'android-ndk-r9-linux-x86') and that ANDROID_NDK9_ROOT was "
-            "propagated between workflow steps (see issue #76).",
-            file=sys.stderr)
-      raise
+    process = subprocess.Popen(argv)
     process.wait()
     if process.returncode:
       raise RunProcessError(joined_argv, process.returncode)
@@ -89,19 +73,16 @@ def RunSubprocess(argv, rundir=None):
       Popd()
 
 
-def SetEnvironment(sdk_root, ndk_root, ndk_platform, ndk_rootR9):
+def SetEnvironment(sdk_root, ndk_root):
   """Set up the environment variables we need to run the various commands.
 
   Args:
     sdk_root: Android SDK location
     ndk_root: Android NDK location
-    ndk_platform: Android platform (e.g. android-21)
   """
-  os.environ["ANDROID_NDK_PLATFORM"] = ndk_platform
   os.environ["ANDROID_HOME"] = sdk_root
   os.environ["ANDROID_SDK_ROOT"] = sdk_root
   os.environ["ANDROID_NDK_ROOT"] = ndk_root
-  os.environ["ANDROID_NDK_ROOT_R9"] = ndk_rootR9
 
 _dirstack = []
 
@@ -121,32 +102,28 @@ def Popd():
   os.chdir(_dirstack.pop())
 
 
-def RunLiquidFunNdkBuild(cwd, ndk_root_r9):
+def RunLiquidFunNdkBuild(cwd, ndk_root):
   """Builds the liquidfun module.
+
+  The settings passed to ndk-build override those in liquidfun's
+  Application.mk, which target an NDK with GCC and gnustl.
 
   Args:
     cwd: working directory in which to run build.
     ndk_root: Android NDK location
   """
 
-  if not ndk_root_r9:
-    print("ERROR: --ndk-rootR9 is empty. ANDROID_NDK9_ROOT was not "
-          "propagated from the Qt setup step (see issue #76).",
-          file=sys.stderr)
-    sys.exit(2)
-  ndk_build = ndk_root_r9 + "/ndk-build"
-  if not os.path.isfile(ndk_build):
-    print("ERROR: ndk-build not found at '%s'. NDK R9 setup likely failed "
-          "(see issue #76). Expected travisScripts/qt-5.8-android to extract "
-          "android-ndk-r9-linux-x86.tar.bz2 (which contains top-level dir "
-          "'android-ndk-r9')." % ndk_build, file=sys.stderr)
-    sys.exit(2)
   if not os.path.isdir(cwd):
     print("ERROR: liquidfun Box2D directory not found at '%s'. Did the "
           "liquidfun submodule get checked out (actions/checkout with "
           "submodules: recursive)?" % cwd, file=sys.stderr)
     sys.exit(2)
-  RunSubprocess([ndk_build, "V=1"], cwd)
+  RunSubprocess([ndk_root + "/ndk-build",
+                 "V=1",
+                 "APP_PLATFORM=android-21",
+                 "APP_STL=c++_shared",
+                 "APP_MODULES=libliquidfun_static",
+                 "APP_CFLAGS=-Wno-long-long -Wno-variadic-macros"], cwd)
 
 
 def RunQmake(qt_root, voltair_root):
@@ -157,11 +134,12 @@ def RunQmake(qt_root, voltair_root):
     voltair_root: VoltAir project location.
   """
   qmake = [
-      qt_root + "/android_armv7/bin/qmake",
+      qt_root + "/android/bin/qmake",
       voltair_root + "/VoltAir/VoltAir.pro",
       "-r",
       "-spec",
-      "android-g++"
+      "android-clang",
+      "ANDROID_ABIS=armeabi-v7a"
   ]
   RunSubprocess(qmake)
 
@@ -181,33 +159,26 @@ def RunMakeInstall():
                  "install", "INSTALL_ROOT=%s/android-build" % os.getcwd()])
 
 
-def RunAndroidDeployQt(qt_root, voltair_root, build_dir, ant, ndk_platform,
-                       jdk):
-  """Run the 'androiddeployqt' command.
+def RunAndroidDeployQt(qt_root, build_dir, android_platform, jdk):
+  """Run the 'androiddeployqt' command, which builds the APK with Gradle.
 
   Args:
     qt_root: Qt framework location
-    voltair_root: VoltAir project location.
     build_dir: Directory in which app was built. Need to run command here.
-    ant: And location
-    ndk_platform: Android platform (e.g. android-21)
+    android_platform: Android platform to compile against (e.g. android-29)
     jdk: Java Development Kit location
   """
   androiddeployqt = [
-      qt_root + "/android_armv7/bin/androiddeployqt",
+      qt_root + "/android/bin/androiddeployqt",
       "--input",
-      os.getcwd() + "/android-libVoltAir.so-deployment-settings.json",
+      os.getcwd() + "/android-VoltAir-deployment-settings.json",
       "--output",
       os.getcwd() + "/android-build",
-      "--deployment",
-      "bundled",
-      "--ant",
-      ant,
-      "--debug",
       "--android-platform",
-      ndk_platform,
+      android_platform,
       "--jdk",
-      jdk
+      jdk,
+      "--gradle"
   ]
   RunSubprocess(androiddeployqt, build_dir)
 
@@ -222,23 +193,12 @@ def RenameApk(dst_apk):
       -> `bin/VoltAir.apk` contract (see issue #79).
   """
   build_cwd = os.getcwd()
-  candidates = [
-      os.path.join(build_cwd, "android-build/bin/QtApp-debug-unaligned.apk"),
-      os.path.join(build_cwd, "android-build/bin/QtApp-debug.apk"),
-  ]
-  # Fallback for Qt/SDK filename drift: any APK androiddeployqt left behind.
-  candidates.extend(sorted(glob.glob(os.path.join(build_cwd, "android-build/bin/*.apk"))))
+  candidates = sorted(glob.glob(os.path.join(
+      build_cwd, "android-build/build/outputs/apk/debug/*.apk")))
   src_apk = next((p for p in candidates if os.path.isfile(p)), None)
   if src_apk is None:
-    print("ERROR: no APK produced in android-build/bin/ (see issue #79).",
-          file=sys.stderr)
-    print("Contents of %s:" % os.path.join(build_cwd, "android-build/bin"),
-          file=sys.stderr)
-    try:
-      print(os.listdir(os.path.join(build_cwd, "android-build/bin")),
-            file=sys.stderr)
-    except OSError as exc:
-      print("  (cannot list dir: %s)" % exc, file=sys.stderr)
+    print("ERROR: no APK produced in android-build/build/outputs/apk/debug/ "
+          "(see issue #79).", file=sys.stderr)
     sys.exit(2)
   if not os.path.isabs(dst_apk):
     dst_apk = os.path.join(build_cwd, dst_apk)
@@ -264,15 +224,13 @@ def main():
                       help="Location of VoltAir source code")
   parser.add_argument("--liquidfun-root", required=True,
                       help="directory in which liquidfun is located")
-  parser.add_argument("--qt-root", required=True, help="Dir for Qt (>= Qt 5.3)")
+  parser.add_argument("--qt-root", required=True, help="Dir for Qt (>= Qt 5.15)")
   parser.add_argument("--jdk", required=True,
                       help="Java Development Kit location")
   parser.add_argument("--sdk-root", required=True, help="Android SDK location")
   parser.add_argument("--ndk-root", required=True, help="Android NDK location")
-  parser.add_argument("--ndk-rootR9", required=True, help="Android NDK Release 9 location")
-  parser.add_argument("--ndk-platform", default="android-21",
-                      help="Android platform (must be >= android-21)")
-  parser.add_argument("--ant", required=True, help="ant binary location")
+  parser.add_argument("--android-platform", default="android-29",
+                      help="Android platform to compile against")
   parser.add_argument("--num-processes", default="1",
                       help="Number of processes to use for 'make'")
   parser.add_argument("--output-apk", "-o", required=True,
@@ -305,7 +263,7 @@ def main():
 
     # Move to liquidfun directory and build it.
     print("liquidfun_root " + liquidfun_root)
-    RunLiquidFunNdkBuild(liquidfun_root + "/Box2D", parsed_args.ndk_rootR9)
+    RunLiquidFunNdkBuild(liquidfun_root + "/Box2D", parsed_args.ndk_root)
 
     # Create and move to voltair build target dir and start building.
     if not os.path.exists(build_dir):
@@ -315,8 +273,7 @@ def main():
     try:
       # What follows are the required steps for building the an APK in Qt.  First
       # we need to set up the environment as certain of the steps read it.
-      SetEnvironment(parsed_args.sdk_root, parsed_args.ndk_root,
-                     parsed_args.ndk_platform, parsed_args.ndk_rootR9)
+      SetEnvironment(parsed_args.sdk_root, parsed_args.ndk_root)
 
       # 'qmake' is Qt's project builder. It will construct a Makefile that is then
       # run.
@@ -331,11 +288,11 @@ def main():
       # Runs 'androiddeployqt' which constructs the APK from the libVoltAir.so and
       # the other files specified in the Qt project (e.g. java files,
       # AndroidManifest.xml, and so on).
-      RunAndroidDeployQt(qt_root, voltair_root, build_dir, parsed_args.ant,
-                         parsed_args.ndk_platform, parsed_args.jdk)
+      RunAndroidDeployQt(qt_root, build_dir, parsed_args.android_platform,
+                         parsed_args.jdk)
 
       # The 'androiddeployqt' executable leaves the APK in
-      # QtApp-release.apk. Move it to a more descriptive location (i.e.
+      # android-build/build/outputs/. Move it to a more descriptive location (i.e.
       # VoltAir.apk).
       RenameApk(parsed_args.output_apk)
     finally:
