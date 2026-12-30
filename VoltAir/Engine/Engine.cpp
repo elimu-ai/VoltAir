@@ -117,6 +117,7 @@ void Engine::init() {
             Qt::DirectConnection);
     connect(mViewer.get(), &QQuickView::afterRendering, this, &Engine::onAfterRendering,
             Qt::DirectConnection);
+    mStepTimer.start();
     connect(mViewer.get(), &QQuickView::afterAnimating, this, &Engine::update,
             Qt::DirectConnection);
     connect(mLevelLoader, SIGNAL(loadCompleted(bool)), this, SLOT(onLoadCompleted(bool)));
@@ -349,11 +350,30 @@ void Engine::hideViewer() {
     }
 }
 
+void Engine::updateTimeStepDue() {
+    mUnsimulatedTimeS += mStepTimer.nsecsElapsed() * 1e-9f;
+    mStepTimer.start();
+
+    // Half a time step of tolerance absorbs jitter in the frame timing.
+    mTimeStepDue = mUnsimulatedTimeS >= TIME_STEP_S / 2;
+    if (!mTimeStepDue) {
+        return;
+    }
+
+    // Never step more than once per frame, so that devices rendering below UPDATE_FREQUENCY
+    // don't try to catch up.
+    mUnsimulatedTimeS = qMin(mUnsimulatedTimeS - TIME_STEP_S, TIME_STEP_S / 2);
+}
+
 void Engine::update() {
     // We're about to start another frame. It's safe to delete our level, and start cleaning up the
     // old b2World.
     performLevelChange();
     mWorldToDelete.reset();
+
+    // Frames are rendered at the display's refresh rate, which may be higher than the rate at
+    // which the game is designed to advance.
+    updateTimeStepDue();
 
     emit beforeUpdate();
 
@@ -365,6 +385,11 @@ void Engine::update() {
     // If no level has yet to be loaded (which can happen if the queued event
     // hasn't yet been processed) then we must skip
     if (!mLevelReady) {
+        return;
+    }
+
+    if (!mTimeStepDue) {
+        updateCamera();
         return;
     }
 
