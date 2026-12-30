@@ -115,7 +115,7 @@ def RunQmake(qt_root, voltair_root):
       "-r",
       "-spec",
       "android-clang",
-      "ANDROID_ABIS=armeabi-v7a"
+      "ANDROID_ABIS=armeabi-v7a arm64-v8a x86_64"
   ]
   RunSubprocess(qmake)
 
