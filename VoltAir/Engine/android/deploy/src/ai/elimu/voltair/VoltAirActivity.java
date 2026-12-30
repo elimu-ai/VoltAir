@@ -489,9 +489,6 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     public String getValidLetters() {
         String letters = "et"; // English
-        if ("sw".equals(getLanguageDir())) {
-            letters = "ai";
-        }
         if ("hi".equals(getLanguageDir())) {
             letters = "\u0915\u0939"; // Hindi: क ह
         }
@@ -664,7 +661,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             return mLanguageDir;
         }
         String language = Locale.getDefault().getLanguage();
-        return "sw".equals(language) || "hi".equals(language) ? language : "en";
+        return "hi".equals(language) ? language : "en";
     }
 
     // The cases are the names in ai.elimu.model.v2.enums.Language
