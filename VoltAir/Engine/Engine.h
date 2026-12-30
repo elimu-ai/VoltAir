@@ -17,6 +17,7 @@
 #ifndef ENGINE_H
 #define ENGINE_H
 
+#include <QElapsedTimer>
 #include <QList>
 #include <QObject>
 #include <QQuickItem>
@@ -206,6 +207,11 @@ public:
      * @brief Returns the number of physics steps since last level loaded.
      */
     long long getWorldStepCount() const { return mWorldStepCount; }
+
+    /**
+     * @brief Whether game time advances by TIME_STEP_S in the current frame.
+     */
+    bool isTimeStepDue() const { return mTimeStepDue; }
 
 
     /**
@@ -557,6 +563,8 @@ private:
 
     void startLoad();
     void performLevelChange();
+    // Sets mTimeStepDue, based on the real time which has passed.
+    void updateTimeStepDue();
     void setPhase(Phase phase);
 
     template <typename T>
@@ -584,6 +592,10 @@ private:
     // The game starts paused.
     int mPausedRefCount = 1;
     long long mWorldStepCount = 0;
+    QElapsedTimer mStepTimer;
+    // Real time which has passed, but has not yet been simulated.
+    float mUnsimulatedTimeS = 0.0f;
+    bool mTimeStepDue = false;
     Phase mPhase = LOGICS_PHASE;
     Camera* mCamera = nullptr;
     QQuickItem* mDebugHudItem = nullptr;

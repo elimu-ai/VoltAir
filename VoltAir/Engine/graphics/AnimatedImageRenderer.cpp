@@ -102,7 +102,8 @@ void AnimatedImageRenderer::moveCurrentFrame(int frame) {
 
 void AnimatedImageRenderer::updateAnimation() {
     bool isPausedFromGame = mUseGameTime && Engine::getInstance()->isPaused();
-    if (isPaused() || mFrameCount <= 0 || isPausedFromGame) {
+    if (isPaused() || mFrameCount <= 0 || isPausedFromGame
+            || !Engine::getInstance()->isTimeStepDue()) {
         return;
     }
 
