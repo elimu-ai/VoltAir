@@ -151,6 +151,11 @@ SOURCES +=  \
     $$PWD/utils/Util.cpp \
 
 android {
+    QT += androidextras
+
+    ANDROID_MIN_SDK_VERSION = 27
+    ANDROID_TARGET_SDK_VERSION = 29
+
     HEADERS += \
         $$PWD/android/AndroidActivity.h \
         $$PWD/android/SelfDetachingJNIEnv.h \
@@ -172,8 +177,10 @@ android {
         $$PWD/android/deploy/src/org/literacyapp/utils/SoundManager.java \
         $$PWD/android/deploy/src/ai/elimu/voltair/StudentUpdateReceiver.java \
 
-    LIBS += \
-        $$LIQUIDFUN_DIR/Box2D/obj/local/armeabi-v7a/libliquidfun_static.a \
+    # Compile liquidfun from source. Its NEON optimizations (LIQUIDFUN_SIMD_NEON) stay off, because
+    # with them the game crashes (SIGSEGV) when a level starts.
+    SOURCES += \
+        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true)
 
     QMAKE_CXXFLAGS_WARN_ON += -Wno-pragmas
 }
