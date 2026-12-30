@@ -629,8 +629,9 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     /**
      * @brief Gets the language folder of the letter images, based on the language of the
-     * educational content. Falls back to the device language if the Content Provider has none.
-     * @return "en", "hi" or "sw"
+     * educational content. Falls back to the device language if the Content Provider has none,
+     * and to English if there are no letter images for the content language.
+     * @return A language folder, e.g. "hi"
      */
     public synchronized String getLanguageDir() {
         if (mLanguageDir != null) {
@@ -638,11 +639,40 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
         }
         String contentLanguage = getContentLanguage();
         if (contentLanguage != null) {
-            mLanguageDir = "HIN".equals(contentLanguage) ? "hi" : "en";
+            String languageDir = toLanguageDir(contentLanguage);
+            mLanguageDir = hasLetterImages(languageDir) ? languageDir : "en";
             return mLanguageDir;
         }
         String language = Locale.getDefault().getLanguage();
         return "sw".equals(language) || "hi".equals(language) ? language : "en";
+    }
+
+    // The cases are the names in ai.elimu.model.v2.enums.Language
+    private static String toLanguageDir(String contentLanguage) {
+        switch (contentLanguage) {
+            case "ENG":
+                return "en";
+            case "HIN":
+                return "hi";
+            case "TGL":
+                return "tl";
+            case "THA":
+                return "th";
+            case "VIE":
+                return "vi";
+            default:
+                Log.w(LOG_TAG, "Unknown content language: " + contentLanguage);
+                return "en";
+        }
+    }
+
+    private boolean hasLetterImages(String languageDir) {
+        try {
+            String[] fileNames = getAssets().list("assets/images/letters/" + languageDir);
+            return fileNames != null && fileNames.length > 0;
+        } catch (IOException e) {
+            return false;
+        }
     }
 
     /**

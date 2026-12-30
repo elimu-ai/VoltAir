@@ -257,7 +257,7 @@ public:
     /**
      * @brief Gets the language folder of the letter images, by invoking the Android activity's
      * @c getLanguageDir method.
-     * @return "en", "hi" or "sw", or an empty string if the method cannot be invoked
+     * @return A language folder, e.g. "hi", or an empty string if the method cannot be invoked
      */
     static QString languageDir();
 

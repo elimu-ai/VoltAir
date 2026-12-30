@@ -168,7 +168,7 @@ public:
 
     /**
      * @brief Gets the language folder of the letter images.
-     * @return "en", "hi" or "sw". Always "en" if not on Android.
+     * @return A language folder, e.g. "hi". Always "en" if not on Android.
      */
     Q_INVOKABLE QString getLanguageDir();
 
