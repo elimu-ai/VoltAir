@@ -173,6 +173,12 @@ public:
     Q_INVOKABLE bool hasImage(const QString& imagePath);
 
     /**
+     * @brief Gets the language folder of the letter images.
+     * @return A language folder, e.g. "hi". Always "en" if not on Android.
+     */
+    Q_INVOKABLE QString getLanguageDir();
+
+    /**
      * @brief Reports a literacy learning event to the elimu.ai Analytics app.
      * @note This function only has an effect on an Android device.
      * @param letter The letter that the student collected, e.g. "e"

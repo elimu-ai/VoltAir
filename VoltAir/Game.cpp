@@ -352,6 +352,16 @@ bool Game::hasImage(const QString& imagePath) {
     return QFile::exists(Util::getPathToImage(imagePath));
 }
 
+QString Game::getLanguageDir() {
+#ifdef Q_OS_ANDROID
+    QString languageDir = AndroidActivity::languageDir();
+    if (!languageDir.isEmpty()) {
+        return languageDir;
+    }
+#endif
+    return "en";
+}
+
 void Game::reportLiteracyLearningEvent(const QString& letter) {
 #ifdef Q_OS_ANDROID
     AndroidActivity::reportLiteracyLearningEvent(letter);
