@@ -167,6 +167,12 @@ public:
     Q_INVOKABLE QString getValidLetter(const double randomNumber);
 
     /**
+     * @brief Checks if the game has an image file.
+     * @param imagePath Path of the image, relative to the images folder
+     */
+    Q_INVOKABLE bool hasImage(const QString& imagePath);
+
+    /**
      * @brief Gets the language folder of the letter images.
      * @return A language folder, e.g. "hi". Always "en" if not on Android.
      */
