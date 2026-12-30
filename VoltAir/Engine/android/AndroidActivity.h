@@ -254,6 +254,13 @@ public:
      */
     static void playLetterSound(const QString& letter);
 
+    /**
+     * @brief Gets the language folder of the letter images, by invoking the Android activity's
+     * @c getLanguageDir method.
+     * @return "en", "hi" or "sw", or an empty string if the method cannot be invoked
+     */
+    static QString languageDir();
+
 private:
     static bool onKeyEvent(JNIEnv* jni, jobject keyEvent, ControllerEvent* controllerEvent);
     static jclass getSoundManagerClass(JNIEnv* jni, jobject soundManager = nullptr);

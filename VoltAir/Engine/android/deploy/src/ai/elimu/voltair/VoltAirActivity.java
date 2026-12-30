@@ -103,6 +103,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private StudentUpdateReceiver mStudentUpdateReceiver = null;
     private TextToSpeech mTextToSpeech = null;
     private volatile boolean mTextToSpeechReady = false;
+    private String mLanguageDir = null;
 
     /**
      * @brief Called when the activity is starting.
@@ -481,9 +482,9 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     public String getValidLetters() {
         String letters = "eta"; // English
-	if ("sw".equals(Locale.getDefault().getLanguage())) {
-	    letters = "aiu";
-	}
+        if ("sw".equals(getLanguageDir())) {
+            letters = "aiu";
+        }
         if ("hi".equals(getLanguageDir())) {
             letters = "\u0915\u0939\u0930"; // Hindi: क ह र
         }
@@ -626,10 +627,48 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
         }
     }
 
-    // Same language folders as in qml/actors/Orb.qml
-    private String getLanguageDir() {
+    /**
+     * @brief Gets the language folder of the letter images, based on the language of the
+     * educational content. Falls back to the device language if the Content Provider has none.
+     * @return "en", "hi" or "sw"
+     */
+    public synchronized String getLanguageDir() {
+        if (mLanguageDir != null) {
+            return mLanguageDir;
+        }
+        String contentLanguage = getContentLanguage();
+        if (contentLanguage != null) {
+            mLanguageDir = "HIN".equals(contentLanguage) ? "hi" : "en";
+            return mLanguageDir;
+        }
         String language = Locale.getDefault().getLanguage();
         return "sw".equals(language) || "hi".equals(language) ? language : "en";
+    }
+
+    /**
+     * @brief Loads the language of the educational content from the elimu.ai Content Provider app.
+     * @return A name from ai.elimu.model.v2.enums.Language, e.g. "HIN", or @c null if it cannot
+     * be loaded
+     */
+    private String getContentLanguage() {
+        Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
+                + ".provider.language_provider/language");
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, null, null, null, null);
+            if (cursor == null || !cursor.moveToFirst()) {
+                Log.w(LOG_TAG, "Language not available from the Content Provider");
+                return null;
+            }
+            return cursor.getString(cursor.getColumnIndexOrThrow("language"));
+        } catch (Exception e) {
+            Log.e(LOG_TAG, "Error loading the language from the Content Provider", e);
+            return null;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
     }
 
     /**

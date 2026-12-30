@@ -631,6 +631,32 @@ QString AndroidActivity::validLetters()
     return letters;
 }
 
+QString AndroidActivity::languageDir()
+{
+    auto jni = getEnv();
+    if (!jni || !getActivity()) {
+        return QString();
+    }
+    jclass activityClass = getActivityClass(jni.getJNIEnv());
+    jmethodID getLanguageDirMethod = jni->GetMethodID(activityClass, "getLanguageDir",
+            "()Ljava/lang/String;");
+    if (!getLanguageDirMethod) {
+        qDebug() << "getLanguageDir: Java method not found";
+        jni->ExceptionClear();
+        return QString();
+    }
+    jstring javaLanguageDir = reinterpret_cast<jstring>(jni->CallObjectMethod(getActivity(),
+            getLanguageDirMethod));
+    if (!javaLanguageDir) {
+        return QString();
+    }
+    const char* nativeLanguageDir = jni->GetStringUTFChars(javaLanguageDir, nullptr);
+    QString languageDir = QString::fromUtf8(nativeLanguageDir);
+    jni->ReleaseStringUTFChars(javaLanguageDir, nativeLanguageDir);
+    jni->DeleteLocalRef(javaLanguageDir);
+    return languageDir;
+}
+
 void AndroidActivity::reportLiteracyLearningEvent(const QString& letter) {
     auto jni = getEnv();
     if (!jni || !getActivity()) {

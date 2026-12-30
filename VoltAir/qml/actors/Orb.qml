@@ -51,12 +51,7 @@ Actor {
     }
 
     function langDir() {
-        if (Qt.locale().name.indexOf("hi_") === 0)
-            return "hi";
-        var language = TR.getCurrentLanguage();
-        if (language === "Swahili")
-            return "sw";
-        return "en";
+        return Game.getLanguageDir();
     }
 
     AnimatedImageRenderer {
