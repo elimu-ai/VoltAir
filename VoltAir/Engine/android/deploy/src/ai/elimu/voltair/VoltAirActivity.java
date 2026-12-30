@@ -40,7 +40,6 @@ import android.widget.Toast;
 import ai.elimu.voltair.R;
 import org.literacyapp.utils.SoundManager;
 
-import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.HashSet;
 import java.util.Set;
@@ -498,8 +497,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     /**
      * @brief Loads the letters of the most frequent letter-sounds that the student has not yet
      * memorized. If fewer than 3 are left, the most frequent memorized ones are added.
-     * @param defaultLetters Returned if the letters cannot be loaded, or if the game has no image
-     * for one of them
+     * @param defaultLetters Returned if the letters cannot be loaded
      */
     private String getLettersToMemorize(String defaultLetters) {
         // The Content Provider returns the letter-sounds ordered by usage count, most frequent
@@ -521,10 +519,6 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
                 // The game shows one character at a time. Several letter-sounds can share a letter.
                 if (letter == null || letter.length() != 1 || letters.indexOf(letter) >= 0) {
                     continue;
-                }
-                if (!hasLetterImage(letter)) {
-                    Log.w(LOG_TAG, "No image for letter: " + letter);
-                    return defaultLetters;
                 }
                 if (getRecallProbability(letterSoundId)
                         < SpacedRepetitionHelper.MASTERY_THRESHOLD) {
@@ -609,20 +603,6 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             if (cursor != null) {
                 cursor.close();
             }
-        }
-    }
-
-    private boolean hasLetterImage(String letter) {
-        String languageDir = getLanguageDir();
-        // Same file names as in qml/actors/Orb.qml
-        String fileName = "hi".equals(languageDir)
-                ? String.format(Locale.US, "u%04x", (int) letter.charAt(0))
-                : letter;
-        try {
-            getAssets().open("assets/images/letters/" + languageDir + "/" + fileName + ".png").close();
-            return true;
-        } catch (IOException e) {
-            return false;
         }
     }
 
