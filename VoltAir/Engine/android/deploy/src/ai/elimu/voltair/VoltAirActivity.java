@@ -494,14 +494,16 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     }
 
     /**
-     * @brief Loads the most frequent letters from the elimu.ai Content Provider app.
+     * @brief Loads the letters of the most frequent letter-sounds from the elimu.ai Content
+     * Provider app.
      * @param defaultLetters Returned if the letters cannot be loaded, or if the game has no image
      * for one of them
      */
     private String getFrequentLetters(String defaultLetters) {
-        // The Content Provider returns the letters ordered by usage count, most frequent first
+        // The Content Provider returns the letter-sounds ordered by usage count, most frequent
+        // first
         Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
-                + ".provider.letter_provider/letters");
+                + ".provider.letter_sound_provider/letter_sounds");
         Cursor cursor = null;
         try {
             cursor = getContentResolver().query(uri, null, null, null, null);
@@ -511,9 +513,9 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             }
             StringBuilder letters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
-                String letter = cursor.getString(cursor.getColumnIndexOrThrow("text"));
-                // The game shows one character at a time
-                if (letter.length() != 1) {
+                String letter = getLetter(cursor.getLong(cursor.getColumnIndexOrThrow("id")));
+                // The game shows one character at a time. Several letter-sounds can share a letter.
+                if (letter == null || letter.length() != 1 || letters.indexOf(letter) >= 0) {
                     continue;
                 }
                 if (!hasLetterImage(letter)) {
@@ -524,12 +526,34 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             }
             return letters.length() == NUMBER_OF_LETTERS ? letters.toString() : defaultLetters;
         } catch (Exception e) {
-            Log.e(LOG_TAG, "Error loading letters from the Content Provider", e);
+            Log.e(LOG_TAG, "Error loading letter-sounds from the Content Provider", e);
             return defaultLetters;
         } finally {
             if (cursor != null) {
                 cursor.close();
             }
+        }
+    }
+
+    /**
+     * @brief Loads the letter of a letter-sound from the elimu.ai Content Provider app.
+     * @return The first letter, or @c null if the letter-sound has no letters or more than 2
+     */
+    private String getLetter(long letterSoundId) {
+        Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
+                + ".provider.letter_provider/letters/by-letter-sound-id/" + letterSoundId);
+        Cursor cursor = getContentResolver().query(uri, null, null, null, null);
+        if (cursor == null) {
+            return null;
+        }
+        try {
+            if (cursor.getCount() > 2 || !cursor.moveToFirst()) {
+                return null;
+            }
+            // A second letter is a virama or nukta, so the first one is the base letter
+            return cursor.getString(cursor.getColumnIndexOrThrow("text"));
+        } finally {
+            cursor.close();
         }
     }
 
