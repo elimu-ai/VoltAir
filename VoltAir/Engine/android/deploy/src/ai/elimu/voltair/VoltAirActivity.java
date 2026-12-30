@@ -44,6 +44,8 @@ import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.qtproject.qt5.android.bindings.QtActivity;
 
@@ -92,6 +94,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private static final String KEY_LITERACY_SKILL = "literacy_skill";
     private static final String KEY_LETTER_SOUND_LETTERS = "letter_sound_letters";
     private static final String KEY_LETTER_SOUND_SOUNDS = "letter_sound_sounds";
+    private static final String KEY_LETTER_SOUND_ID = "letter_sound_id";
     // Value from ai.elimu.model.v2.enums.content.LiteracySkill.
     private static final String LITERACY_SKILL_LETTER_IDENTIFICATION = "LETTER_IDENTIFICATION";
 
@@ -106,6 +109,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private TextToSpeech mTextToSpeech = null;
     private volatile boolean mTextToSpeechReady = false;
     private String mLanguageDir = null;
+    // The letter-sound ID of each letter loaded from the Content Provider
+    private final Map<String, Long> mLetterSoundIds = new ConcurrentHashMap<>();
 
     /**
      * @brief Called when the activity is starting.
@@ -515,6 +520,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
                 Log.w(LOG_TAG, "Content Provider not available");
                 return defaultLetters;
             }
+            mLetterSoundIds.clear();
             StringBuilder letters = new StringBuilder();
             StringBuilder memorizedLetters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
@@ -530,8 +536,11 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
                 if (getRecallProbability(letterSoundId)
                         < SpacedRepetitionHelper.MASTERY_THRESHOLD) {
                     letters.append(letter);
+                    mLetterSoundIds.put(letter, letterSoundId);
                 } else {
                     memorizedLetters.append(letter);
+                    // Do not replace the ID of a more frequent letter-sound with the same letter
+                    mLetterSoundIds.putIfAbsent(letter, letterSoundId);
                 }
             }
             for (int i = 0; i < memorizedLetters.length()
@@ -758,6 +767,11 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
                 sounds.put(soundIpa);
             }
             additionalData.put(KEY_LETTER_SOUND_SOUNDS, sounds);
+            // Unknown for default letters that were not loaded from the Content Provider
+            Long letterSoundId = mLetterSoundIds.get(letter);
+            if (letterSoundId != null) {
+                additionalData.put(KEY_LETTER_SOUND_ID, letterSoundId.longValue());
+            }
             intent.putExtra(KEY_ADDITIONAL_DATA, additionalData.toString());
 
             sendBroadcast(intent);
