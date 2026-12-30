@@ -177,11 +177,10 @@ android {
         $$PWD/android/deploy/src/org/literacyapp/utils/SoundManager.java \
         $$PWD/android/deploy/src/ai/elimu/voltair/StudentUpdateReceiver.java \
 
-    # Compile liquidfun from source, with the NEON optimizations of its particle solver.
-    DEFINES += LIQUIDFUN_SIMD_NEON
+    # Compile liquidfun from source. Its NEON optimizations (LIQUIDFUN_SIMD_NEON) stay off, because
+    # with them the game crashes (SIGSEGV) when a level starts.
     SOURCES += \
-        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true) \
-        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.s, true) \
+        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true)
 
     QMAKE_CXXFLAGS_WARN_ON += -Wno-pragmas
 }
