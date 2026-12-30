@@ -103,6 +103,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private StudentUpdateReceiver mStudentUpdateReceiver = null;
     private TextToSpeech mTextToSpeech = null;
     private volatile boolean mTextToSpeechReady = false;
+    private String mLanguageDir = null;
 
     /**
      * @brief Called when the activity is starting.
@@ -481,9 +482,9 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     public String getValidLetters() {
         String letters = "eta"; // English
-	if ("sw".equals(Locale.getDefault().getLanguage())) {
-	    letters = "aiu";
-	}
+        if ("sw".equals(getLanguageDir())) {
+            letters = "aiu";
+        }
         if ("hi".equals(getLanguageDir())) {
             letters = "\u0915\u0939\u0930"; // Hindi: क ह र
         }
@@ -626,10 +627,78 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
         }
     }
 
-    // Same language folders as in qml/actors/Orb.qml
-    private String getLanguageDir() {
+    /**
+     * @brief Gets the language folder of the letter images, based on the language of the
+     * educational content. Falls back to the device language if the Content Provider has none,
+     * and to English if there are no letter images for the content language.
+     * @return A language folder, e.g. "hi"
+     */
+    public synchronized String getLanguageDir() {
+        if (mLanguageDir != null) {
+            return mLanguageDir;
+        }
+        String contentLanguage = getContentLanguage();
+        if (contentLanguage != null) {
+            String languageDir = toLanguageDir(contentLanguage);
+            mLanguageDir = hasLetterImages(languageDir) ? languageDir : "en";
+            return mLanguageDir;
+        }
         String language = Locale.getDefault().getLanguage();
         return "sw".equals(language) || "hi".equals(language) ? language : "en";
+    }
+
+    // The cases are the names in ai.elimu.model.v2.enums.Language
+    private static String toLanguageDir(String contentLanguage) {
+        switch (contentLanguage) {
+            case "ENG":
+                return "en";
+            case "HIN":
+                return "hi";
+            case "TGL":
+                return "tl";
+            case "THA":
+                return "th";
+            case "VIE":
+                return "vi";
+            default:
+                Log.w(LOG_TAG, "Unknown content language: " + contentLanguage);
+                return "en";
+        }
+    }
+
+    private boolean hasLetterImages(String languageDir) {
+        try {
+            String[] fileNames = getAssets().list("assets/images/letters/" + languageDir);
+            return fileNames != null && fileNames.length > 0;
+        } catch (IOException e) {
+            return false;
+        }
+    }
+
+    /**
+     * @brief Loads the language of the educational content from the elimu.ai Content Provider app.
+     * @return A name from ai.elimu.model.v2.enums.Language, e.g. "HIN", or @c null if it cannot
+     * be loaded
+     */
+    private String getContentLanguage() {
+        Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
+                + ".provider.language_provider/language");
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, null, null, null, null);
+            if (cursor == null || !cursor.moveToFirst()) {
+                Log.w(LOG_TAG, "Language not available from the Content Provider");
+                return null;
+            }
+            return cursor.getString(cursor.getColumnIndexOrThrow("language"));
+        } catch (Exception e) {
+            Log.e(LOG_TAG, "Error loading the language from the Content Provider", e);
+            return null;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
     }
 
     /**
