@@ -77,6 +77,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     // elimu.ai Content Provider (https://github.com/elimu-ai/content-provider)
     private static final String CONTENT_PROVIDER_APPLICATION_ID = "ai.elimu.content_provider";
     private static final int NUMBER_OF_LETTERS = 3;
+    // IPA value of the sound of a silent letter-sound
+    private static final String SILENT_SOUND_IPA = "\u2205";
 
     // elimu.ai Analytics (https://github.com/elimu-ai/analytics)
     private static final String ANALYTICS_APPLICATION_ID = "ai.elimu.analytics";
@@ -517,6 +519,9 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             StringBuilder memorizedLetters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
                 long letterSoundId = cursor.getLong(cursor.getColumnIndexOrThrow("id"));
+                if (!hasSound(letterSoundId)) {
+                    continue;
+                }
                 String letter = getLetter(letterSoundId);
                 // The game shows one character at a time. Several letter-sounds can share a letter.
                 if (letter == null || letter.length() != 1 || letters.indexOf(letter) >= 0) {
@@ -544,6 +549,30 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             if (cursor != null) {
                 cursor.close();
             }
+        }
+    }
+
+    /**
+     * @brief Checks the sounds of a letter-sound in the elimu.ai Content Provider app.
+     * @return @c false if none of the sounds has an IPA value other than "\u2205" (silent)
+     */
+    private boolean hasSound(long letterSoundId) {
+        Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
+                + ".provider.sound_provider/sounds/by-letter-sound-id/" + letterSoundId);
+        Cursor cursor = getContentResolver().query(uri, null, null, null, null);
+        if (cursor == null) {
+            return false;
+        }
+        try {
+            while (cursor.moveToNext()) {
+                String valueIpa = cursor.getString(cursor.getColumnIndexOrThrow("valueIpa"));
+                if (!SILENT_SOUND_IPA.equals(valueIpa)) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            cursor.close();
         }
     }
 
