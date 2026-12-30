@@ -343,7 +343,11 @@ void Game::revealAchievement(const QString& name, bool immediately) {
 QString Game::getValidLetter(const double randomNumber)
 {
     QString validLetters = Engine::getInstance()->validLetters();
-    int letterIndex = (int) (validLetters.length()  * randomNumber);
+    // One extra slot, for which the original orb is shown instead of a letter
+    int letterIndex = (int) ((validLetters.length() + 1) * randomNumber);
+    if (letterIndex >= validLetters.length()) {
+        return QString();
+    }
     qDebug() << validLetters.at(letterIndex);
     return validLetters.at(letterIndex);
 }

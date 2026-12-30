@@ -78,7 +78,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     // elimu.ai Content Provider (https://github.com/elimu-ai/content-provider)
     private static final String CONTENT_PROVIDER_APPLICATION_ID = "ai.elimu.content_provider";
-    private static final int NUMBER_OF_LETTERS = 3;
+    private static final int NUMBER_OF_LETTERS = 2;
     // IPA value of the sound of a silent letter-sound
     private static final String SILENT_SOUND_IPA = "\u2205";
 
@@ -488,12 +488,12 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     }
 
     public String getValidLetters() {
-        String letters = "eta"; // English
+        String letters = "et"; // English
         if ("sw".equals(getLanguageDir())) {
-            letters = "aiu";
+            letters = "ai";
         }
         if ("hi".equals(getLanguageDir())) {
-            letters = "\u0915\u0939\u0930"; // Hindi: क ह र
+            letters = "\u0915\u0939"; // Hindi: क ह
         }
         letters = getLettersToMemorize(letters);
         SharedPreferences settings = getSharedPreferences(VOLTAIR_PREFS, Context.MODE_PRIVATE);
@@ -505,7 +505,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
 
     /**
      * @brief Loads the letters of the most frequent letter-sounds that the student has not yet
-     * memorized. If fewer than 3 are left, the most frequent memorized ones are added.
+     * memorized. If fewer than NUMBER_OF_LETTERS are left, the most frequent memorized ones
+     * are added.
      * @param defaultLetters Returned if the letters cannot be loaded
      */
     private String getLettersToMemorize(String defaultLetters) {
