@@ -1,0 +1,191 @@
+12-30 04:25:18.479  8518  8518 W Monkey  : args: [-p, ai.elimu.voltair, -c, android.intent.category.LAUNCHER, 1]
+12-30 04:25:18.479  8518  8518 W Monkey  :  arg: "ai.elimu.voltair"
+12-30 04:25:18.479  8518  8518 W Monkey  : data="ai.elimu.voltair"
+12-30 04:25:18.502  3827  5399 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=ai.elimu.voltair/.VoltAirActivity} from uid 0
+12-30 04:25:18.549  3827  3859 I ActivityManager: Start proc 8537:ai.elimu.voltair/u0a167 for pre-top-activity {ai.elimu.voltair/ai.elimu.voltair.VoltAirActivity}
+12-30 04:25:19.731  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.788  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.789  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.791  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.792  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.799  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.800  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.802  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.802  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.809  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.810  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.811  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:19.812  8537  8537 W System.err: 	at ai.elimu.voltair.VoltAirActivity.onCreate(VoltAirActivity.java:116)
+12-30 04:25:20.488  3827  3857 W system_server: Failed to determine oat file name for dex location /data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg==/base.apk: Dalvik cache directory does not exist
+12-30 04:25:20.541  3827  3857 D ArtManagerInternalImpl: /data/misc/iorapd/ai.elimu.voltair/2000034/ai.elimu.voltair.VoltAirActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-30 04:25:20.542  3827  3857 I ActivityTaskManager: Displayed ai.elimu.voltair/.VoltAirActivity: +1s985ms
+12-30 04:25:21.250  8537  8565 D libVoltAir_armeabi-v7a.so: Language changed to:  "Hindi"
+12-30 04:25:22.374  8537  8565 W ai.elimu.voltair.VoltAirActivity: Content Provider not available
+12-30 04:25:23.530   431   431 E libc    : The property "ro.build.fingerprint" has a value with length 92 that is too large for __system_property_get()/__system_property_read(); use __system_property_read_callback() instead.
+12-30 04:25:23.583  3742  8532 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/ai.elimu.voltair/2000034/ai.elimu.voltair.VoltAirActivity/raw_traces/1798604723581329147.perfetto_trace.pb
+12-30 04:25:24.121  3827  8658 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg==/base.apk pkg=ai.elimu.voltair isa=x86 dexoptFlags=boot_complete,debuggable,public,enable_hidden_api_checks targetFilter=verify oatDir=/data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg==/oat classLoaderContext=PCL[]{PCL[/system/framework/android.test.base.jar]}
+12-30 04:25:24.123   437  3939 V installd: DexInv: --- BEGIN '/data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg==/base.apk' ---
+12-30 04:25:24.134  8663  8663 W dex2oat32: /apex/com.android.art/bin/dex2oat32 --zip-fd=7 --zip-location=base.apk --input-vdex-fd=-1 --output-vdex-fd=9 --oat-fd=8 --oat-location=/data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg==/oat/x86/base.odex --instruction-set=x86 --instruction-set-variant=x86_64 --instruction-set-features=default --runtime-arg -Xbootclasspath:/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar --runtime-arg -Xms64m --runtime-arg -Xmx512m --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --swap-fd=10 --debuggable --classpath-dir=/data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --runtime-arg -Xtarget-sdk-version:29 --runtime-arg -Xhidden-api-policy:enabled --compilation-reason=boot
+12-30 04:25:24.134  8663  8663 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --debuggable --classpath-dir=/data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg== --class-loader-context=PCL[]{PCL[/system/framework/android.test.base.jar]} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-30 04:25:24.230   437  3939 V installd: DexInv: --- END '/data/app/~~XcwC9DCRlrp7J7H8hJ2sbw==/ai.elimu.voltair-yriohPFarB3EIL0vgFStGg==/base.apk' (success) ---
+12-30 04:25:24.392  3827  8658 I BackgroundDexOptService: Pinning optimized code {android, ai.elimu.voltair}
+12-30 04:25:24.393  3827  8658 D IorapForwardingService: onPackagesUpdated: ai.elimu.voltair
+12-30 04:25:25.417  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:25.581  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:25.859  8537  8565 I chatty  : uid=10167(ai.elimu.voltair) qtMainLoopThrea identical 5 lines
+12-30 04:25:25.875  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.383  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.418  8537  8565 I chatty  : uid=10167(ai.elimu.voltair) qtMainLoopThrea identical 4 lines
+12-30 04:25:26.419  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.774  8537  8565 W VoltAir : assets:/qml/ui/PauseMenu.qml:166: ReferenceError: pgsButton is not defined
+12-30 04:25:26.774  8537  8565 W VoltAir : assets:/qml/ui/LevelSelectionMenu.qml:228: ReferenceError: pgsButton is not defined
+12-30 04:25:26.775  8537  8565 W VoltAir : assets:/qml/ui/LevelSelectionMenu.qml:278: ReferenceError: pgsButton is not defined
+12-30 04:25:26.776  8537  8565 W VoltAir : assets:/qml/ui/LevelSelectionMenu.qml:363: ReferenceError: pgsButton is not defined
+12-30 04:25:26.776  8537  8565 W VoltAir : assets:/qml/ui/SinglePlayerScoringScreen.qml:528: ReferenceError: pgsButton is not defined
+12-30 04:25:26.780  8537  8565 W VoltAir : assets:/qml/ui/SinglePlayerScoringScreen.qml:527: ReferenceError: pgsButton is not defined
+12-30 04:25:26.786  8537  8565 W VoltAir : assets:/qml/ui/MultiPlayerScoringScreen.qml:343: ReferenceError: pgsButton is not defined
+12-30 04:25:26.787  8537  8565 W VoltAir : assets:/qml/ui/MultiPlayerScoringScreen.qml:342: ReferenceError: pgsButton is not defined
+12-30 04:25:26.835  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.838  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.911  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.932  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.977  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:26.999  8537  8565 I chatty  : uid=10167(ai.elimu.voltair) qtMainLoopThrea identical 4 lines
+12-30 04:25:27.000  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:27.141  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:27.142  8537  8565 I chatty  : uid=10167(ai.elimu.voltair) qtMainLoopThrea identical 1 line
+12-30 04:25:27.143  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:27.144  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:27.984  8537  8640 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:28.356  8537  8640 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:28.449  8537  8640 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:28.486  8537  8640 I chatty  : uid=10167(ai.elimu.voltair) QtThread identical 1 line
+12-30 04:25:28.502  8537  8640 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:35.977  8537  8790 I TetheringManager: registerTetheringEventCallback:ai.elimu.voltair
+12-30 04:25:35.976  8537  8537 W QtThread: type=1400 audit(0.0:56): avc: denied { ioctl } for path="socket:[159948]" dev="sockfs" ino=159948 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:35.988  8537  8537 I chatty  : uid=10167(ai.elimu.voltair) identical 1 line
+12-30 04:25:35.988  8537  8537 W QtThread: type=1400 audit(0.0:58): avc: denied { ioctl } for path="socket:[159948]" dev="sockfs" ino=159948 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:36.008  8537  8537 W QtThread: type=1400 audit(0.0:59): avc: denied { ioctl } for path="socket:[159949]" dev="sockfs" ino=159949 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:36.012  8537  8537 I chatty  : uid=10167(ai.elimu.voltair) identical 1 line
+12-30 04:25:36.012  8537  8537 W QtThread: type=1400 audit(0.0:61): avc: denied { ioctl } for path="socket:[159949]" dev="sockfs" ino=159949 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:49.408  8537  8537 W QtThread: type=1400 audit(0.0:62): avc: denied { ioctl } for path="socket:[162099]" dev="sockfs" ino=162099 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:49.434  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:49.438  8537  8565 I chatty  : uid=10167(ai.elimu.voltair) qtMainLoopThrea identical 5 lines
+12-30 04:25:49.438  8537  8565 W VoltAir :   OpenType support missing for "Andika", script 11
+12-30 04:25:49.408  8537  8537 W QtThread: type=1400 audit(0.0:63): avc: denied { ioctl } for path="socket:[162099]" dev="sockfs" ino=162099 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:49.408  8537  8537 W QtThread: type=1400 audit(0.0:64): avc: denied { ioctl } for path="socket:[162099]" dev="sockfs" ino=162099 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:25:50.802  8960  8977 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 04:25:50.803  8960  8977 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 04:25:51.381  4997  5325 E ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.o: errorCode: 13, engine: 2
+12-30 04:25:51.381  4997  5325 E ACS.ResponseHandler: com.google.android.apps.gsa.shared.util.b.e: ACS.ResponseHandler: #onFatalError: com.google.android.apps.gsa.shared.speech.b.o: errorCode: 13, engine: 2
+12-30 04:26:21.348  8537  8565 W ai.elimu.voltair.VoltAirActivity: Content Provider not available
+12-30 04:26:21.777  8537  8565 D VoltAir : '\u0915'
+12-30 04:26:21.856  8537  8537 W QtThread: type=1400 audit(0.0:67): avc: denied { ioctl } for path="socket:[170196]" dev="sockfs" ino=170196 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:21.881  8537  8565 D VoltAir : '\u0915'
+12-30 04:26:21.884  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:21.884  8537  8537 W QtThread: type=1400 audit(0.0:68): avc: denied { ioctl } for path="socket:[170196]" dev="sockfs" ino=170196 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:21.908  8537  8537 W QtThread: type=1400 audit(0.0:69): avc: denied { ioctl } for path="socket:[170196]" dev="sockfs" ino=170196 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:21.984  8537  8565 D VoltAir : '\u0915'
+12-30 04:26:21.987  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.006  8537  8565 D VoltAir : '\u0930'
+12-30 04:26:22.017  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.038  8537  8565 W VoltAir : QSoundEffect(qaudio): Error decoding source assets:/assets/sounds/hi/letter_sound_u0030.wav
+12-30 04:26:22.038  8537  8565 W VoltAir : QSoundEffect(qaudio): Error decoding source assets:/assets/sounds/hi/letter_sound_u0915.wav
+12-30 04:26:22.039  8537  8565 W VoltAir : QSoundEffect(qaudio): Error decoding source assets:/assets/sounds/hi/letter_sound_u0930.wav
+12-30 04:26:22.056  8537  8565 D VoltAir : '\u0939'
+12-30 04:26:22.058  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.068  8537  8537 W QtThread: type=1400 audit(0.0:70): avc: denied { ioctl } for path="socket:[172202]" dev="sockfs" ino=172202 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:22.110  8537  8565 W VoltAir : QSoundEffect(qaudio): Error decoding source assets:/assets/sounds/hi/letter_sound_u0939.wav
+12-30 04:26:22.068  8537  8537 W QtThread: type=1400 audit(0.0:71): avc: denied { ioctl } for path="socket:[172202]" dev="sockfs" ino=172202 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:22.132  8537  8565 D VoltAir : '\u0939'
+12-30 04:26:22.136  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.068  8537  8537 W QtThread: type=1400 audit(0.0:72): avc: denied { ioctl } for path="socket:[172202]" dev="sockfs" ino=172202 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:22.193  8537  8565 D VoltAir : '\u0915'
+12-30 04:26:22.194  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.196  8537  8565 D VoltAir : '\u0930'
+12-30 04:26:22.198  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.200  8537  8565 D VoltAir : '\u0939'
+12-30 04:26:22.201  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.219  8537  8565 D VoltAir : '\u0930'
+12-30 04:26:22.220  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.225  8537  8565 D VoltAir : '\u0939'
+12-30 04:26:22.227  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.234  8537  8565 D VoltAir : '\u0939'
+12-30 04:26:22.245  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.261  8537  8565 D VoltAir : '\u0939'
+12-30 04:26:22.261  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.262  8537  8565 D VoltAir : '\u0915'
+12-30 04:26:22.262  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.274  8537  8565 D VoltAir : '\u0915'
+12-30 04:26:22.274  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.274  8537  8565 D VoltAir : '\u0930'
+12-30 04:26:22.274  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:22.275  8537  8565 D VoltAir : '\u0930'
+12-30 04:26:22.275  8537  8565 W VoltAir : assets:/qml/actors/Orb.qml:76:5: QML ImageRenderer: Binding loop detected for property "source"
+12-30 04:26:23.774  8537  8640 I chatty  : uid=10167(ai.elimu.voltair) QtThread identical 3 lines
+12-30 04:26:23.943  8537  8565 D VoltAir : Memory Usage: 67.5315 MB
+12-30 04:26:23.988  8537  8537 W QtThread: type=1400 audit(0.0:73): avc: denied { ioctl } for path="socket:[172308]" dev="sockfs" ino=172308 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:24.012  8537  8537 I chatty  : uid=10167(ai.elimu.voltair) identical 1 line
+12-30 04:26:24.012  8537  8537 W QtThread: type=1400 audit(0.0:75): avc: denied { ioctl } for path="socket:[172308]" dev="sockfs" ino=172308 ioctlcmd=0x8927 scontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tcontext=u:r:untrusted_app_29:s0:c167,c256,c512,c768 tclass=tcp_socket permissive=0 app=ai.elimu.voltair
+12-30 04:26:24.956  8537  8565 D VoltAir : Memory Usage: 67.7459 MB
+12-30 04:26:25.974  8537  8565 D VoltAir : Memory Usage: 67.7692 MB
+12-30 04:26:26.989  8537  8565 D VoltAir : Memory Usage: 67.6943 MB
+12-30 04:26:28.005  8537  8565 D VoltAir : Memory Usage: 67.7388 MB
+12-30 04:26:29.023  8537  8565 D VoltAir : Memory Usage: 67.7232 MB
+12-30 04:26:30.037  8537  8565 D VoltAir : Memory Usage: 67.613 MB
+12-30 04:26:31.039  8537  8565 D VoltAir : Memory Usage: 67.6612 MB
+12-30 04:26:32.054  8537  8565 D VoltAir : Memory Usage: 67.709 MB
+12-30 04:26:33.059  8537  8565 D VoltAir : Memory Usage: 67.7552 MB
+12-30 04:26:34.079  8537  8565 D VoltAir : Memory Usage: 67.6439 MB
+12-30 04:26:35.087  8537  8565 D VoltAir : Memory Usage: 67.691 MB
+12-30 04:26:36.089  8537  8565 D VoltAir : Memory Usage: 67.7067 MB
+12-30 04:26:37.101  8537  8565 D VoltAir : Memory Usage: 67.5949 MB
+12-30 04:26:38.103  8537  8565 D VoltAir : Memory Usage: 67.6409 MB
+12-30 04:26:39.104  8537  8565 D VoltAir : Memory Usage: 67.6873 MB
+12-30 04:26:40.104  8537  8565 D VoltAir : Memory Usage: 67.5908 MB
+12-30 04:26:41.122  8537  8565 D VoltAir : Memory Usage: 67.6384 MB
+12-30 04:26:42.142  8537  8565 D VoltAir : Memory Usage: 67.6857 MB
+12-30 04:26:43.156  8537  8565 D VoltAir : Memory Usage: 67.7345 MB
+12-30 04:26:44.169  8537  8565 D VoltAir : Memory Usage: 67.6217 MB
+12-30 04:26:45.171  8537  8565 D VoltAir : Memory Usage: 67.6684 MB
+12-30 04:26:46.173  8537  8565 D VoltAir : Memory Usage: 67.6892 MB
+12-30 04:26:47.191  8537  8565 D VoltAir : Memory Usage: 67.5783 MB
+12-30 04:26:48.205  8537  8565 D VoltAir : Memory Usage: 67.6271 MB
+12-30 04:26:49.213  8537  8565 D VoltAir : Memory Usage: 67.673 MB
+12-30 04:26:50.221  8537  8565 D VoltAir : Memory Usage: 67.7211 MB
+12-30 04:26:51.222  8537  8565 D VoltAir : Memory Usage: 66.5384 MB
+12-30 04:26:52.243  8537  8565 D VoltAir : Memory Usage: 66.5856 MB
+12-30 04:26:53.252  8537  8565 D VoltAir : Memory Usage: 66.6326 MB
+12-30 04:26:54.253  8537  8565 D VoltAir : Memory Usage: 66.5204 MB
+12-30 04:26:55.255  8537  8565 D VoltAir : Memory Usage: 66.5674 MB
+12-30 04:26:56.269  8537  8565 D VoltAir : Memory Usage: 66.5957 MB
+12-30 04:26:57.272  8537  8565 D VoltAir : Memory Usage: 66.6438 MB
+12-30 04:26:57.870  8960  9162 E libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-30 04:26:57.870  8960  9162 E libc    : Access denied finding property "service.adb.tls.port"
+12-30 04:26:58.288  8537  8565 D VoltAir : Memory Usage: 66.5293 MB
+12-30 04:26:59.305  8537  8565 D VoltAir : Memory Usage: 66.5768 MB
+12-30 04:27:00.306  8537  8565 D VoltAir : Memory Usage: 66.6248 MB
+12-30 04:27:01.328  8537  8565 D VoltAir : Memory Usage: 66.5127 MB
+12-30 04:27:02.337  8537  8565 D VoltAir : Memory Usage: 66.5595 MB
+12-30 04:27:03.356  8537  8565 D VoltAir : Memory Usage: 66.6067 MB
+12-30 04:27:04.371  8537  8565 D VoltAir : Memory Usage: 66.4933 MB
+12-30 04:27:05.374  8537  8565 D VoltAir : Memory Usage: 66.5397 MB
+12-30 04:27:06.386  8537  8565 D VoltAir : Memory Usage: 66.571 MB
+12-30 04:27:07.403  8537  8565 D VoltAir : Memory Usage: 66.6181 MB
+12-30 04:27:08.404  8537  8565 D VoltAir : Memory Usage: 66.5038 MB
+12-30 04:27:09.421  8537  8565 D VoltAir : Memory Usage: 66.5503 MB
+12-30 04:27:10.423  8537  8565 D VoltAir : Memory Usage: 66.5968 MB
+12-30 04:27:11.436  8537  8565 D VoltAir : Memory Usage: 66.4832 MB
+12-30 04:27:12.440  8537  8565 D VoltAir : Memory Usage: 66.5296 MB
+12-30 04:27:13.453  8537  8565 D VoltAir : Memory Usage: 66.5766 MB
+12-30 04:27:14.470  8537  8565 D VoltAir : Memory Usage: 66.6238 MB
+12-30 04:27:15.487  8537  8565 D VoltAir : Memory Usage: 66.5105 MB
+12-30 04:27:16.503  8537  8565 D VoltAir : Memory Usage: 66.5514 MB
+12-30 04:27:17.504  8537  8565 D VoltAir : Memory Usage: 66.5978 MB
+12-30 04:27:18.505  8537  8565 D VoltAir : Memory Usage: 66.4841 MB
+12-30 04:27:19.520  8537  8565 D VoltAir : Memory Usage: 66.5315 MB
+12-30 04:27:20.536  8537  8565 D VoltAir : Memory Usage: 66.5784 MB
+12-30 04:27:21.541  8537  8565 D VoltAir : Memory Usage: 66.6249 MB
+12-30 04:27:22.553  8537  8565 D VoltAir : Memory Usage: 66.5114 MB
+12-30 04:27:23.554  8537  8565 D VoltAir : Memory Usage: 66.5578 MB
+12-30 04:27:24.579  8537  8565 D VoltAir : Memory Usage: 66.6049 MB
