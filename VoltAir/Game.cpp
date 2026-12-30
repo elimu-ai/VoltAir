@@ -21,6 +21,7 @@
 #include <Engine/audio/SoundManager.h>
 #include <Engine/utils/DebugMetricsMonitor.h>
 #include <Engine/utils/Util.h>
+#include <QFile>
 #include <QGuiApplication>
 #include <QObject>
 #include <QQmlEngine>
@@ -345,6 +346,10 @@ QString Game::getValidLetter(const double randomNumber)
     int letterIndex = (int) (validLetters.length()  * randomNumber);
     qDebug() << validLetters.at(letterIndex);
     return validLetters.at(letterIndex);
+}
+
+bool Game::hasImage(const QString& imagePath) {
+    return QFile::exists(Util::getPathToImage(imagePath));
 }
 
 void Game::reportLiteracyLearningEvent(const QString& letter) {

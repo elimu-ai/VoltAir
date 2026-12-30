@@ -167,6 +167,12 @@ public:
     Q_INVOKABLE QString getValidLetter(const double randomNumber);
 
     /**
+     * @brief Checks if the game has an image file.
+     * @param imagePath Path of the image, relative to the images folder
+     */
+    Q_INVOKABLE bool hasImage(const QString& imagePath);
+
+    /**
      * @brief Reports a literacy learning event to the elimu.ai Analytics app.
      * @note This function only has an effect on an Android device.
      * @param letter The letter that the student collected, e.g. "e"

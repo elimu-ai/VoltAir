@@ -37,6 +37,11 @@ Actor {
 
     property string chosenLetter: "0"
 
+    readonly property string letterImage: "letters/" + langDir() + "/"
+            + letterFileName(chooseLetter()) + ".png"
+    // If false, the original orb is shown instead of a letter
+    readonly property bool hasLetterImage: Game.hasImage(letterImage)
+
     function chooseLetter() {
         if(chosenLetter === "0")
             chosenLetter = Game.getValidLetter(Math.random());
@@ -68,17 +73,18 @@ Actor {
         cacheRenderParams: true
         cullingControlsBodyActive: true
         pauseWhenHidden: true
-        frameCount: 1 //11
+        frameCount: orb.hasLetterImage ? 1 : 11
         frameDelay: 0.05
         currentPosition: Math.random()
-        source: Util.getPathToImage("letters/bg.png")
+        source: Util.getPathToImage(orb.hasLetterImage ? "letters/bg.png" : "zap/zap.png")
     }
     ImageRenderer {
         id: letter
         sizeScale: 1.0
         cacheRenderParams: true
-        cullingControlsBodyActive: true
-        source: Util.getPathToImage("letters/" + langDir() + "/" + letterFileName(chooseLetter()) + ".png")
+        visible: orb.hasLetterImage
+        cullingControlsBodyActive: orb.hasLetterImage
+        source: Util.getPathToImage(orb.hasLetterImage ? orb.letterImage : "letters/bg.png")
     }
     // VoltAirText {
     //     id: letter
@@ -162,14 +168,18 @@ Actor {
     PickupLogic {
         id: pickupLogic
         pickupSound: Util.getPathToSound("pickup.wav")
-        echoSound: Util.getPathToSound(langDir() + "/letter_sound_" + letterFileName(chosenLetter) + ".wav")
+        echoSound: orb.hasLetterImage
+                ? Util.getPathToSound(langDir() + "/letter_sound_" + letterFileName(chosenLetter) + ".wav")
+                : ""
         active: false
 
         onCollected: {
-            // There are no Hindi recordings (see echoSound), so use text-to-speech
-            if (langDir() === "hi")
-                Game.playLetterSound(chosenLetter)
-            Game.reportLiteracyLearningEvent(chosenLetter)
+            if (orb.hasLetterImage) {
+                // There are no Hindi recordings (see echoSound), so use text-to-speech
+                if (langDir() === "hi")
+                    Game.playLetterSound(chosenLetter)
+                Game.reportLiteracyLearningEvent(chosenLetter)
+            }
 
             graphic.cacheRenderParams = false
             letter.cacheRenderParams = false

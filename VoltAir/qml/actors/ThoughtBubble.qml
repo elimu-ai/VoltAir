@@ -92,6 +92,15 @@ Actor {
         return "en";
     }
 
+    function letterImage(letter) {
+        return "letters/" + langDir() + "/" + letterFileName(letter) + ".png";
+    }
+
+    // Shows the original orb if there is no image for the letter
+    function bubbleImage(letter) {
+        return Game.hasImage(letterImage(letter)) ? letterImage(letter) : "zap/zap.png";
+    }
+
     transitions: [
         Transition {
             to: "MAGNETISM"
@@ -102,7 +111,7 @@ Actor {
         Transition {
             to: "PORTAL"
             PropertyAction { target: thoughtBubble; property: "source";
-                    value: Util.getPathToImage("letters/" + langDir() + "/" + letterFileName(Game.getValidLetter(0)) + ".png") }
+                    value: Util.getPathToImage(bubbleImage(Game.getValidLetter(0))) }
         }
     ]
 
@@ -123,9 +132,11 @@ Actor {
         opacity: Math.max(0.0, Math.min(1.0, d.sharedOpacity * 3.0 - 1.0))
     }
 
-    ImageRenderer {
+    AnimatedImageRenderer {
         id: thoughtBubble
-        source: Util.getPathToImage("letters/" + langDir() + "/" + letterFileName(Game.getValidLetter(0)) + ".png")
+        source: Util.getPathToImage(bubbleImage(Game.getValidLetter(0)))
+        frameCount: bubble.state === "PORTAL" && !Game.hasImage(letterImage(Game.getValidLetter(0))) ? 11 : 1
+        frameDelay: 0.05
         sizeScale: 1.5
         x: 0.5
         y: -1.85
