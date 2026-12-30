@@ -403,6 +403,11 @@ void Engine::loadLevel(LevelInfo* levelInfo) {
     mInFlightLevelInfo = levelInfo;
     mHasNextLevel = true;
     mNextLevelName = levelInfo->getFileName();
+
+#ifdef Q_OS_ANDROID
+    // The student may have memorized more letter-sounds since the letters were last loaded
+    mValidLetters = AndroidActivity::validLetters();
+#endif
 }
 
 void Engine::onPlayLevelRequested() {
