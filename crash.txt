@@ -1,0 +1,26 @@
+--------- beginning of crash
+12-30 04:26:12.461  8423  8453 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x6232316e in tid 8453 (qtMainLoopThrea), pid 8423 (i.elimu.voltair)
+12-30 04:26:12.515  9287  9287 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-30 04:26:12.516  9287  9287 F DEBUG   : Build fingerprint: 'google/sdk_gphone_x86_64/generic_x86_64_arm64:11/RSR1.240422.006/12134477:userdebug/dev-keys'
+12-30 04:26:12.516  9287  9287 F DEBUG   : Revision: '0'
+12-30 04:26:12.516  9287  9287 F DEBUG   : ABI: 'x86'
+12-30 04:26:12.516  9287  9287 F DEBUG   : Timestamp: 2026-12-30 04:26:12+0000
+12-30 04:26:12.516  9287  9287 F DEBUG   : pid: 8423, tid: 8453, name: qtMainLoopThrea  >>> ai.elimu.voltair <<<
+12-30 04:26:12.516  9287  9287 F DEBUG   : uid: 10167
+12-30 04:26:12.516  9287  9287 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x6232316e
+12-30 04:26:12.516  9287  9287 F DEBUG   :     eax 6232314e  ebx ddaf3674  ecx 6232316e  edx 00000002
+12-30 04:26:12.516  9287  9287 F DEBUG   :     edi bba3f090  esi 00000080
+12-30 04:26:12.516  9287  9287 F DEBUG   :     ebp bba3ee28  esp bba3edf0  eip dd9a25cb
+12-30 04:26:12.594  9287  9287 F DEBUG   : backtrace:
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #00 pc 000d95cb  /system/lib/libndk_translation.so (ndk_translation::InsnInterpreter::FaultyStore(ndk_translation::DecoderReg, ndk_translation::DecoderReg)+395) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #01 pc 000dce96  /system/lib/libndk_translation.so (ndk_translation::(anonymous namespace)::ArmInterpreter::GenFaultyStore(int, int)+54) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #02 pc 000f1828  /system/lib/libndk_translation.so (ndk_translation::SemanticsDecoder::STR_immediate(ndk_translation::STR_immediate_Args const&)+744) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #03 pc 00127d4b  /system/lib/libndk_translation.so (ndk_translation::ArmDecoder::TranslateThumbInsn(unsigned short const*)+5995) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #04 pc 000dc7d0  /system/lib/libndk_translation.so (ndk_translation::(anonymous namespace)::DecodeInsn(unsigned int, ndk_translation::(anonymous namespace)::ArmInterpreter*, ndk_translation::ProcessState*, ndk_translation::ArmDecoder*)+128) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #05 pc 000dca04  /system/lib/libndk_translation.so (ndk_translation::InterpretTrace(ndk_translation::ProcessState*)+340) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #06 pc 000ccb82  /system/lib/libndk_translation.so (ndk_translation_HandleNotTranslated+194) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #07 pc 000caf83  /system/lib/libndk_translation.so (ndk_translation::ExecuteGuest(ndk_translation::ProcessState*)+307) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #08 pc 000cb19e  /system/lib/libndk_translation.so (ndk_translation::(anonymous namespace)::RunGuestCall(unsigned int, int, int, unsigned int*)+254) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #09 pc 000cb2fa  /system/lib/libndk_translation.so (ndk_translation::RunGuestCall(unsigned int, ndk_translation::GuestArgumentBuffer*)+42) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #10 pc 000ce0ca  /system/lib/libndk_translation.so (ndk_translation::(anonymous namespace)::RunGuestJNIFunction(unsigned int, ndk_translation::GuestArgumentBuffer*)+74) (BuildId: f4a12f5fb73388e407c9dd736c9a4224)
+12-30 04:26:12.594  9287  9287 F DEBUG   :       #11 pc 0009d849  <anonymous:bdbe8000>
