@@ -82,6 +82,8 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private static final String ANALYTICS_APPLICATION_ID = "ai.elimu.analytics";
     private static final String ACTION_LITERACY_LEARNING_EVENT =
             "ai.elimu.intent.action.LITERACY_LEARNING_EVENT";
+    // Value from ai.elimu.model.v2.enums.analytics.ContentType.
+    private static final String CONTENT_TYPE_LETTER_SOUND = "LETTER_SOUND";
     // Keys from ai.elimu.analytics.utils.BundleKeys. Do not change these values.
     private static final String KEY_PACKAGE_NAME = "package_name";
     private static final String KEY_ADDITIONAL_DATA = "additional_data";
@@ -485,7 +487,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
         if ("hi".equals(getLanguageDir())) {
             letters = "\u0915\u0939\u0930"; // Hindi: क ह र
         }
-        letters = getFrequentLetters(letters);
+        letters = getLettersToMemorize(letters);
         SharedPreferences settings = getSharedPreferences(VOLTAIR_PREFS, Context.MODE_PRIVATE);
         if (settings != null) {
             letters = settings.getString(PREF_STUDENT_LETTERS, letters);
@@ -494,12 +496,12 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     }
 
     /**
-     * @brief Loads the letters of the most frequent letter-sounds from the elimu.ai Content
-     * Provider app.
+     * @brief Loads the letters of the most frequent letter-sounds that the student has not yet
+     * memorized. If fewer than 3 are left, the most frequent memorized ones are added.
      * @param defaultLetters Returned if the letters cannot be loaded, or if the game has no image
      * for one of them
      */
-    private String getFrequentLetters(String defaultLetters) {
+    private String getLettersToMemorize(String defaultLetters) {
         // The Content Provider returns the letter-sounds ordered by usage count, most frequent
         // first
         Uri uri = Uri.parse("content://" + CONTENT_PROVIDER_APPLICATION_ID
@@ -512,8 +514,10 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
                 return defaultLetters;
             }
             StringBuilder letters = new StringBuilder();
+            StringBuilder memorizedLetters = new StringBuilder();
             while (letters.length() < NUMBER_OF_LETTERS && cursor.moveToNext()) {
-                String letter = getLetter(cursor.getLong(cursor.getColumnIndexOrThrow("id")));
+                long letterSoundId = cursor.getLong(cursor.getColumnIndexOrThrow("id"));
+                String letter = getLetter(letterSoundId);
                 // The game shows one character at a time. Several letter-sounds can share a letter.
                 if (letter == null || letter.length() != 1 || letters.indexOf(letter) >= 0) {
                     continue;
@@ -522,7 +526,19 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
                     Log.w(LOG_TAG, "No image for letter: " + letter);
                     return defaultLetters;
                 }
-                letters.append(letter);
+                if (getRecallProbability(letterSoundId)
+                        < SpacedRepetitionHelper.MASTERY_THRESHOLD) {
+                    letters.append(letter);
+                } else {
+                    memorizedLetters.append(letter);
+                }
+            }
+            for (int i = 0; i < memorizedLetters.length()
+                    && letters.length() < NUMBER_OF_LETTERS; i++) {
+                String letter = memorizedLetters.substring(i, i + 1);
+                if (letters.indexOf(letter) < 0) {
+                    letters.append(letter);
+                }
             }
             return letters.length() == NUMBER_OF_LETTERS ? letters.toString() : defaultLetters;
         } catch (Exception e) {
@@ -554,6 +570,45 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             return cursor.getString(cursor.getColumnIndexOrThrow("text"));
         } finally {
             cursor.close();
+        }
+    }
+
+    /**
+     * @brief Calculates the probability that the student can recall a letter-sound, based on the
+     * assessment events stored in the elimu.ai Analytics app.
+     * @return 0 if there are no events, or if they cannot be loaded
+     */
+    private float getRecallProbability(long letterSoundId) {
+        Uri uri = Uri.parse("content://" + ANALYTICS_APPLICATION_ID
+                + ".provider.literacy_assessment_event_provider/events/"
+                + LITERACY_SKILL_LETTER_IDENTIFICATION + "/" + letterSoundId + "/"
+                + CONTENT_TYPE_LETTER_SOUND);
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, null, null, null, null);
+            if (cursor == null) {
+                return 0.0f;
+            }
+            // The events are ordered by timestamp, most recent first
+            int numberOfCorrectInSequence = 0;
+            long mostRecentTimestamp = 0;
+            while (cursor.moveToNext()
+                    && cursor.getFloat(cursor.getColumnIndexOrThrow("masteryScore")) == 1.0f) {
+                if (numberOfCorrectInSequence == 0) {
+                    mostRecentTimestamp =
+                            cursor.getLong(cursor.getColumnIndexOrThrow("timestamp"));
+                }
+                numberOfCorrectInSequence++;
+            }
+            return SpacedRepetitionHelper.getRecallProbability(numberOfCorrectInSequence,
+                    System.currentTimeMillis() - mostRecentTimestamp);
+        } catch (Exception e) {
+            Log.e(LOG_TAG, "Error loading assessment events from Analytics", e);
+            return 0.0f;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
         }
     }
 
