@@ -179,6 +179,8 @@ android {
 
     # Compile liquidfun from source, with the NEON optimizations of its particle solver.
     DEFINES += LIQUIDFUN_SIMD_NEON
+    QMAKE_CFLAGS += -marm
+    QMAKE_CXXFLAGS += -marm
     SOURCES += \
         $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true) \
         $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.s, true) \
