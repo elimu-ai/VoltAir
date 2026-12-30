@@ -178,10 +178,8 @@ android {
         $$PWD/android/deploy/src/ai/elimu/voltair/StudentUpdateReceiver.java \
 
     # Compile liquidfun from source, with the NEON optimizations of its particle solver.
-    DEFINES += LIQUIDFUN_SIMD_NEON
     SOURCES += \
         $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.cpp, true) \
-        $$files($$LIQUIDFUN_DIR/Box2D/Box2D/*.s, true) \
 
     QMAKE_CXXFLAGS_WARN_ON += -Wno-pragmas
 }

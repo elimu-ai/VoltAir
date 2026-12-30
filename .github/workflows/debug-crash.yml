@@ -1,0 +1,42 @@
+name: Debug crash (temporary)
+on:
+  push:
+    branches: [ debug/140-crash ]
+permissions:
+  contents: write
+jobs:
+  build:
+    uses: ./.github/workflows/android-build.yml
+  repro:
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: VoltAir-APK
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            nohup bash .github/scripts/dismiss-android-dialog.sh 180 > dismiss-dialog.log 2>&1 &
+            bash .github/scripts/repro.sh VoltAir.apk
+      - name: Publish results
+        if: always()
+        run: |
+          cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "debug: crash reproduction results"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" HEAD:refs/heads/debug/140-crash-results
