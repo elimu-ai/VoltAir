@@ -333,11 +333,6 @@ UiInternal {
             root.state = "GAMEPLAY"
         }
 
-        onChangeLevelProgressionRequested: {
-            root.changeLevelProgressionRequested()
-            root.state = "LEVEL_SELECTION_MENU"
-        }
-
         onChangeLevelRequested: {
             root.changeLevelRequested()
             root.state = "LEVEL_SELECTION_MENU"

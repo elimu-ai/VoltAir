@@ -22,8 +22,8 @@ import VoltAir 1.0
  * @ingroup QQuickItem
  * @brief Menu displayed when the game is paused.
  *
- * The menu allows the player to go to the main menu, level selection menu, sign-in to Google Play
- * Games Services, show achievements, quit, or resume their game.
+ * The menu allows the player to go to the level selection menu, sign-in to Google Play Games
+ * Services, show achievements, quit, or resume their game.
  *
  * @note The sign-in function will be replaced with the show achievements button once signed in.
  */
@@ -43,10 +43,6 @@ UiComponent {
      * @brief Emitted when the player chooses to resume the game.
      */
     signal resumeRequested()
-    /**
-     * @brief Emitted when the player chooses to return to the main menu.
-     */
-    signal changeLevelProgressionRequested()
     /**
      * @brief Emitted when the player chooses to return to the level selection menu.
      */
@@ -122,8 +118,6 @@ UiComponent {
             var menuOption = listView.model.get(index).menuOption
             if (menuOption == "resume") {
                 root.resumeRequested()
-            } else if (menuOption == "main.menu") {
-                root.changeLevelProgressionRequested()
             } else if (menuOption == "change.level") {
                 root.changeLevelRequested()
             } else if (menuOption == "quit"){
@@ -134,14 +128,13 @@ UiComponent {
         anchors.fill: parent
         listItemWidth: 0.35 * parent.width
         listItemHeight: 0.15 * parent.height
-        visibleItemCount: 4
+        visibleItemCount: 3
 
         listView.orientation: ListView.Vertical
         listView.spacing: 0.0
 
         listView.model: ListModel {
             ListElement { menuOption: "resume" }
-            ListElement { menuOption: "main.menu" }
             ListElement { menuOption: "change.level" }
             ListElement { menuOption: "quit" }
         }
