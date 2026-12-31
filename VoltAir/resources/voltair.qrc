@@ -2,7 +2,6 @@
     <qresource prefix="/"/>
     <qresource prefix="/translations">
         <file>values-Spanish.properties</file>
-        <file>values-Swahili.properties</file>
         <file>values-English.properties</file>
         <file>values-Hindi.properties</file>
     </qresource>
