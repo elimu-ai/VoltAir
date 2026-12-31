@@ -23,10 +23,10 @@ import VoltAir 1.0
  * @brief Menu which allows the player to choose which level they want to enter.
  *
  * Locked cards will not allow players to enter that environment or level until the previous one
- * has be completed. This menu navigates through states to allow the player filter what type of
- * level they wish to play.  The progression menu subdivides into single player or multiplayer
- * progressions.  Then, an environment is chosen to select the type of setting for the level.
- * Lastly, the specific level is selected.  The hidden state is used to hide and disable all cards.
+ * has be completed. This menu navigates through states to let the player choose a level.  First, an
+ * environment of the single player progression is chosen to select the type of setting for the
+ * level.  Then, the specific level is selected.  The hidden state is used to hide and disable all
+ * cards.
  */
 UiComponent {
     id: root
@@ -80,7 +80,9 @@ UiComponent {
     function showForProgression(levelProgression, showDuration) {
         // Reset previous "selections".
         levelMenu.environment = null
+        // Default to single player, since it's the only game mode.
         environmentMenu.levelProgression = levelProgression
+                || root.levelProgressions.getLevelProgressionByName("single.player")
 
         levelMenu.refresh()
         environmentMenu.refresh()
@@ -99,21 +101,14 @@ UiComponent {
 
     states: [
         State { name: "HIDDEN" },
-        State { name: "PROGRESSION_MENU" },
         State { name: "ENVIRONMENT_MENU" },
         State { name: "LEVEL_MENU" }
     ]
 
-    showState: (environmentMenu.levelProgression) ? "ENVIRONMENT_MENU" : "PROGRESSION_MENU"
+    showState: "ENVIRONMENT_MENU"
     hideState: "HIDDEN"
 
     transitions: [
-        Transition {
-            from: "HIDDEN"
-            to: "PROGRESSION_MENU"
-            ScriptAction { script: showAnimation.start() }
-            ScriptAction { script: progressionMenu.show(showDuration) }
-        },
         Transition {
             from: "HIDDEN"
             to: "ENVIRONMENT_MENU"
@@ -121,28 +116,10 @@ UiComponent {
             ScriptAction { script: environmentMenu.show(showDuration) }
         },
         Transition {
-            from: "PROGRESSION_MENU"
-            to: "HIDDEN"
-            ScriptAction { script: hideAnimation.start() }
-            ScriptAction { script: progressionMenu.hide(hideDuration) }
-        },
-        Transition {
-            from: "PROGRESSION_MENU"
-            to: "ENVIRONMENT_MENU"
-            ScriptAction { script: progressionMenu.hide(transitionDuration) }
-            ScriptAction { script: environmentMenu.show(transitionDuration) }
-        },
-        Transition {
             from: "ENVIRONMENT_MENU"
             to: "LEVEL_MENU"
             ScriptAction { script: environmentMenu.hide(transitionDuration) }
             ScriptAction { script: levelMenu.show(transitionDuration) }
-        },
-        Transition {
-            from: "ENVIRONMENT_MENU"
-            to: "PROGRESSION_MENU"
-            ScriptAction { script: environmentMenu.hide(transitionDuration) }
-            ScriptAction { script: progressionMenu.show(transitionDuration) }
         },
         Transition {
             from: "LEVEL_MENU"
@@ -188,45 +165,6 @@ UiComponent {
         onStopped: {
             root.hideCompleted()
         }
-    }
-
-    SimpleListMenu {
-        id: progressionMenu
-        objectName: "progressionMenu"
-
-        anchors.fill: parent
-
-        // Size the cards so that 3 fit easily on the screen.  If we have more than 3 progressions,
-        // we display a part of the next progression card to hint at the others that exist.
-        listItemWidth: parent.width / 3.3
-        listItemHeight: 0.8 * parent.height
-        visibleItemCount: (root.levelProgressions
-                && root.levelProgressions.progressions.length <= 2) ? 2 : 3
-
-        listView.model: (root.levelProgressions) ? root.levelProgressions.progressions : null
-
-        listView.delegate: MenuCard {
-            height: progressionMenu.listItemHeight
-            width: progressionMenu.listItemWidth
-
-            titleText: name
-            backgroundImagePath: "UI/screenshots/" + screenshotFileName
-
-            onPressed: {
-                progressionMenu.focus = true
-                progressionMenu.listView.currentIndex = index
-            }
-
-            onActionFired: {
-                environmentMenu.levelProgression = root.levelProgressions.getLevelProgressionByName(
-                        name)
-                root.state = "ENVIRONMENT_MENU"
-            }
-        }
-
-        focusUp: (listView.currentIndex >= listView.count / 2) ? pgsButton : backButton
-        focusRight: pgsButton
-        focusLeft: muteButton
     }
 
     SimpleListMenu {
@@ -382,10 +320,8 @@ UiComponent {
         focusRight: muteButton
 
         onReleased: {
-            if (root.state == "PROGRESSION_MENU") {
+            if (root.state == "ENVIRONMENT_MENU") {
                 root.quitDialogRequested()
-            } else if (root.state == "ENVIRONMENT_MENU") {
-                root.state = "PROGRESSION_MENU"
             } else if (root.state == "LEVEL_MENU") {
                 root.state = "ENVIRONMENT_MENU"
             }
@@ -422,10 +358,8 @@ UiComponent {
     }
 
     onEscaped: {
-        if (state == "PROGRESSION_MENU") {
+        if (state == "ENVIRONMENT_MENU") {
             quitDialogRequested()
-        } else if (state == "ENVIRONMENT_MENU") {
-            state = "PROGRESSION_MENU"
         } else if (state == "LEVEL_MENU") {
             state = "ENVIRONMENT_MENU"
         }
@@ -435,9 +369,7 @@ UiComponent {
         id: d
 
         function getCurrentMenu() {
-            if (root.state == "PROGRESSION_MENU") {
-                return progressionMenu
-            } else if (root.state == "ENVIRONMENT_MENU") {
+            if (root.state == "ENVIRONMENT_MENU") {
                 return environmentMenu
             } else if (root.state == "LEVEL_MENU") {
                 return levelMenu
