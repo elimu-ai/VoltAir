@@ -14,22 +14,21 @@
  * limitations under the License.
  */
 
-import QtGraphicalEffects 1.0
 import QtQuick 2.2
 import VoltAir 1.0
 
 /**
  * @ingroup QQuickItem
- * @brief A selectable text button that fires an action when released.
+ * @brief A selectable icon button that fires an action when released.
  * @note A sound effect will play when the action fires.
  */
 KeyNavFocusArea {
     id: root
 
     /**
-     * @brief Text that is displayed on the button, describing what action the button fires.
+     * @brief Icon that is displayed on the button, describing what action the button fires.
      */
-    property string buttonText
+    property url iconSource
 
     BorderImage {
         id: menuItem
@@ -42,20 +41,14 @@ KeyNavFocusArea {
         verticalTileMode: BorderImage.Stretch
         source: Util.getPathToImage("UI/buttonBlue.png")
 
-        VoltAirText {
-            id: text
-
-            // Translucent black for when background is lighter.
-            property color activeColor: "#AA000000"
-            // Dark, translucent blue for when background is darker.
-            property color inactiveColor: "#88000088"
-
-            width: menuItem.width - 2.0 * menuItem.border.left
-            height: menuItem.height - 1.2 * menuItem.border.top
+        Image {
             anchors.centerIn: parent
             anchors.verticalCenterOffset: -0.08 * height
-            textElement.text: buttonText
-            dropShadow.color: inactiveColor
+
+            width: menuItem.width - 2.0 * menuItem.border.left
+            height: 0.6 * menuItem.height
+            fillMode: Image.PreserveAspectFit
+            source: iconSource
         }
     }
 
@@ -77,12 +70,10 @@ KeyNavFocusArea {
         if (activeFocus) {
             menuItem.scale = 1.0
             menuItem.source = Util.getPathToImage("UI/buttonhighlight.png")
-            text.dropShadow.color = text.activeColor
             Engine.getSoundManager().playSoundEffect(Util.getPathToSound("btn_highlight.wav"))
         } else {
             menuItem.source = Util.getPathToImage("UI/buttonBlue.png")
             menuItem.scale = 0.9
-            text.dropShadow.color = text.inactiveColor
         }
     }
 

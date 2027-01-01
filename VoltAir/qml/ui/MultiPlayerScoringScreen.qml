@@ -308,7 +308,7 @@ UiComponent {
         height: nextLevelButton.height
 
         enabled: nextLevelButton.enabled
-        buttonText: TR.value("retry")
+        iconSource: Util.getPathToImage("UI/icon_retry.png")
 
         focusLeft: muteButton
         focusUp: muteButton
@@ -336,7 +336,7 @@ UiComponent {
 
         enabled: false
         opacity: 0.0
-        buttonText: TR.value("finish")
+        iconSource: Util.getPathToImage("UI/icon_finish.png")
 
         focusLeft: retryButton
         focusRight: pgsButton

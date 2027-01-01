@@ -419,8 +419,8 @@ UiInternal {
         anchors.centerIn: parent
 
         questionText: TR.value("quit.question")
-        cancelText: TR.value("no")
-        confirmText: TR.value("yes")
+        cancelIconSource: Util.getPathToImage("UI/icon_no.png")
+        confirmIconSource: Util.getPathToImage("UI/icon_yes.png")
 
         onHideCompleted: {
             if (root.state == "PAUSE_MENU") {

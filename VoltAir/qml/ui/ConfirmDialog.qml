@@ -30,13 +30,13 @@ UiComponent {
      */
     property string questionText
     /**
-     * @brief type:string Text that indicates to the user that the action should not be performed.
+     * @brief type:url Icon that indicates to the user that the action should not be performed.
      */
-    property alias cancelText: cancelButton.buttonText
+    property alias cancelIconSource: cancelButton.iconSource
     /**
-     * @brief type:string Text that indicates to the user that the action should be performed.
+     * @brief type:url Icon that indicates to the user that the action should be performed.
      */
-    property alias confirmText: confirmButton.buttonText
+    property alias confirmIconSource: confirmButton.iconSource
 
     /**
      * @brief Emitted when the cancel button is activated.

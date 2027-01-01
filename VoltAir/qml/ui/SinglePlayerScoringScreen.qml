@@ -494,7 +494,7 @@ UiComponent {
         height: 0.3 * scoreScreenCard.height
 
         enabled: nextLevelButton.enabled
-        buttonText: TR.value("retry")
+        iconSource: Util.getPathToImage("UI/icon_retry.png")
 
         focusLeft: muteButton
         focusUp: muteButton
@@ -522,7 +522,9 @@ UiComponent {
         focus: true
 
         opacity: 0
-        buttonText: TR.value(root.gameCompleted ? "finish" : "next")
+        iconSource: root.gameCompleted
+                ? Util.getPathToImage("UI/icon_finish.png")
+                : Util.getPathToImage("UI/icon_next.png")
 
         focusRight: pgsButton
         focusUp: pgsButton
