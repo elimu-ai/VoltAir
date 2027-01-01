@@ -26,9 +26,9 @@ UiComponent {
     id: root
 
     /**
-     * @brief Question to ask the user to confirm whether they want to perform the action or not.
+     * @brief Icon of the action which the user is asked to confirm.
      */
-    property string questionText
+    property url questionIconSource
     /**
      * @brief type:url Icon that indicates to the user that the action should not be performed.
      */
@@ -91,17 +91,14 @@ UiComponent {
         id: frame
         anchors.fill: parent
 
-        VoltAirText {
-            id: question
-
+        Image {
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
             anchors.topMargin: 0.15 * parent.height
 
-            width: 0.8 * parent.width
             height: 0.3 * parent.height
-
-            textElement.text: questionText
+            fillMode: Image.PreserveAspectFit
+            source: questionIconSource
         }
 
         MenuButton {

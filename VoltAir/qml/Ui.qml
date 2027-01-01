@@ -418,7 +418,7 @@ UiInternal {
         height: 0.6 * parent.height
         anchors.centerIn: parent
 
-        questionText: TR.value("quit.question")
+        questionIconSource: Util.getPathToImage("UI/icon_quit.png")
         cancelIconSource: Util.getPathToImage("UI/icon_no.png")
         confirmIconSource: Util.getPathToImage("UI/icon_yes.png")
 
