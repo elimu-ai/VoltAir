@@ -134,9 +134,9 @@ UiComponent {
         listView.spacing: 0.0
 
         listView.model: ListModel {
-            ListElement { menuOption: "resume" }
-            ListElement { menuOption: "change.level" }
-            ListElement { menuOption: "quit" }
+            ListElement { menuOption: "resume"; icon: "resume" }
+            ListElement { menuOption: "change.level"; icon: "levels" }
+            ListElement { menuOption: "quit"; icon: "quit" }
         }
 
         // Template description of a menu item
@@ -144,7 +144,7 @@ UiComponent {
             height: pauseMenu.listItemHeight
             width: pauseMenu.listItemWidth
 
-            buttonText: TR.value(menuOption)
+            iconSource: Util.getPathToImage("UI/icon_" + icon + ".png")
 
             onPressed: {
                 pauseMenu.listView.currentIndex = index
