@@ -243,7 +243,7 @@ public:
 
     /**
      * @brief Reports a literacy learning event to the elimu.ai Analytics app, by invoking the
-     * Android activity's @c reportLiteracyLearningEvent method.
+     * Android activity's @c onLetterCollected method.
      * @param letter The letter that the student collected, e.g. "e"
      */
     static void reportLiteracyLearningEvent(const QString& letter);

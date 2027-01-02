@@ -52,7 +52,6 @@ import org.qtproject.qt5.android.bindings.QtActivity;
 import android.preference.PreferenceManager;
 import android.content.SharedPreferences;
 import java.util.Locale;
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 
@@ -92,8 +91,6 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     private static final String KEY_PACKAGE_NAME = "package_name";
     private static final String KEY_ADDITIONAL_DATA = "additional_data";
     private static final String KEY_LITERACY_SKILL = "literacy_skill";
-    private static final String KEY_LETTER_SOUND_LETTERS = "letter_sound_letters";
-    private static final String KEY_LETTER_SOUND_SOUNDS = "letter_sound_sounds";
     private static final String KEY_LETTER_SOUND_ID = "letter_sound_id";
     // Value from ai.elimu.model.v2.enums.content.LiteracySkill.
     private static final String LITERACY_SKILL_LETTER_IDENTIFICATION = "LETTER_IDENTIFICATION";
@@ -729,27 +726,29 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
     }
 
     /**
+     * @brief Called from native code when the student collects a letter.
+     * @param letter The letter that the student collected, e.g. "\u0915"
+     */
+    public void onLetterCollected(String letter) {
+        Long letterSoundId = mLetterSoundIds.get(letter);
+        // Unknown for default letters that were not loaded from the Content Provider
+        if (letterSoundId != null) {
+            reportLiteracyLearningEvent(letterSoundId);
+        }
+    }
+
+    /**
      * @brief Reports a literacy learning event to the elimu.ai Analytics app, by sending a
      * broadcast Intent.
      *
      * The action and extra keys must match the ones used by the elimu.ai Analytics app (see
      * {@code ai.elimu.analytics.utils.LearningEventUtil} and {@code BundleKeys} in
      * https://github.com/elimu-ai/analytics).
-     * @param letter The letter that the student collected, e.g. "e"
+     * @param letterSoundId The ID of the letter-sound that the student collected
      */
-    public void reportLiteracyLearningEvent(String letter) {
-        Log.i(LOG_TAG, "reportLiteracyLearningEvent: " + letter);
+    public void reportLiteracyLearningEvent(Long letterSoundId) {
+        Log.i(LOG_TAG, "reportLiteracyLearningEvent: " + letterSoundId);
         try {
-            // TODO: Replace hardcoded sounds with data from the elimu.ai Content Provider.
-            String soundIpa = null;
-            if ("e".equals(letter)) {
-                soundIpa = "e";
-            } else if ("t".equals(letter)) {
-                soundIpa = "t";
-            } else if ("a".equals(letter)) {
-                soundIpa = "a";
-            }
-
             Intent intent = new Intent();
             intent.setPackage(ANALYTICS_APPLICATION_ID);
             intent.setAction(ACTION_LITERACY_LEARNING_EVENT);
@@ -757,19 +756,7 @@ public class VoltAirActivity extends QtActivity implements InputManager.InputDev
             intent.putExtra(KEY_LITERACY_SKILL, LITERACY_SKILL_LETTER_IDENTIFICATION);
 
             JSONObject additionalData = new JSONObject();
-            additionalData.put("is_letter_collected", true);
-            additionalData.put(KEY_LETTER_SOUND_LETTERS, new JSONArray().put(letter));
-
-            JSONArray sounds = new JSONArray();
-            if (soundIpa != null) {
-                sounds.put(soundIpa);
-            }
-            additionalData.put(KEY_LETTER_SOUND_SOUNDS, sounds);
-            // Unknown for default letters that were not loaded from the Content Provider
-            Long letterSoundId = mLetterSoundIds.get(letter);
-            if (letterSoundId != null) {
-                additionalData.put(KEY_LETTER_SOUND_ID, letterSoundId.longValue());
-            }
+            additionalData.put(KEY_LETTER_SOUND_ID, letterSoundId.longValue());
             intent.putExtra(KEY_ADDITIONAL_DATA, additionalData.toString());
 
             sendBroadcast(intent);
