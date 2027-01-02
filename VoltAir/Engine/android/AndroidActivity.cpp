@@ -663,7 +663,7 @@ void AndroidActivity::reportLiteracyLearningEvent(const QString& letter) {
         return;
     }
     jclass activityClass = getActivityClass(jni.getJNIEnv());
-    jmethodID reportMethod = jni->GetMethodID(activityClass, "reportLiteracyLearningEvent",
+    jmethodID reportMethod = jni->GetMethodID(activityClass, "onLetterCollected",
             "(Ljava/lang/String;)V");
     if (!reportMethod) {
         qDebug() << "reportLiteracyLearningEvent: Java method not found";
